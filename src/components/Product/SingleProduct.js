@@ -33,7 +33,7 @@ function SingleProduct() {
     function handleBuyNowClick() {
         if (!getProduct?.id) return;
         addProductToCart(getProduct.id, getQuantity);
-        setModalMessage('Đã thêm sản phẩm vào giỏ hàng thành công!');
+        setModalMessage('Added product to your cart!');
         setShowModal(true);
         navigate('/cart');
     }
@@ -42,7 +42,7 @@ function SingleProduct() {
         const idToAdd = e?.currentTarget?.value || getProduct?.id;
         if (!idToAdd) return;
         addProductToCart(idToAdd, getQuantity);
-        setModalMessage('Đã thêm sản phẩm vào giỏ hàng thành công!');
+        setModalMessage('Added product to your cart!');
         setShowModal(true);
     }
 
@@ -117,7 +117,7 @@ function SingleProduct() {
         if (!getProduct) return null;
 
         const galleryImages = getGalleryImages();
-        const categoryName = getCategoryName(getCategories.find(c => String(c.id) === String(getProduct.idCategory))?.category || 'Rau củ hữu cơ');
+        const categoryName = getCategoryName(getCategories.find(c => String(c.id) === String(getProduct.idCategory))?.category || 'Organic Vegetables');
         const brandName = getBrands.find(b => String(b.id) === String(getProduct.idBrand))?.brand || 'FoodMart Organic';
 
         return (
@@ -165,7 +165,7 @@ function SingleProduct() {
                                                 : 'border-light-subtle opacity-75'
                                         }`}
                                         style={{ width: '75px', height: '75px' }}
-                                        title={`Xem ảnh ${index + 1}`}
+                                        title={`View image ${index + 1}`}
                                     >
                                         <img
                                             src={imageSrc}
@@ -185,13 +185,13 @@ function SingleProduct() {
                         <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
                             <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
                                 <i className="fa-solid fa-circle-check me-1"></i>
-                                Còn {getProduct.stock || 45} sản phẩm
+                                {getProduct.stock || 45} in stock
                             </span>
                             <span className="badge bg-light text-dark border px-2 py-1">
-                                Mã SP: #{getProduct.id || '101'}
+                                SKU: #{getProduct.id || '101'}
                             </span>
                             <span className="badge bg-warning bg-opacity-25 text-dark border border-warning px-2 py-1">
-                                Chuẩn VietGAP / Organic
+                                USDA Organic / GlobalGAP
                             </span>
                         </div>
 
@@ -211,11 +211,11 @@ function SingleProduct() {
                             </div>
                             <span className="text-muted small">|</span>
                             <span className="text-muted small">
-                                <strong>{getProduct.reviewsCount || 128}</strong> đánh giá
+                                <strong>{getProduct.reviewsCount || 128}</strong> reviews
                             </span>
                             <span className="text-muted small">|</span>
                             <span className="text-muted small">
-                                <strong>{getProduct.soldCount || 342}</strong> đã bán
+                                <strong>{getProduct.soldCount || 342}</strong> sold
                             </span>
                         </div>
 
@@ -239,19 +239,19 @@ function SingleProduct() {
                         <div className="card border-0 bg-light rounded-3 p-3 mb-4">
                             <div className="row g-2 small">
                                 <div className="col-6">
-                                    <span className="text-muted">Quy cách đóng gói:</span>
-                                    <div className="fw-semibold text-dark">{getProduct.weight || 'Hộp 500g'}</div>
+                                    <span className="text-muted">Package Weight:</span>
+                                    <div className="fw-semibold text-dark">{getProduct.weight || 'Standard 500g Pack'}</div>
                                 </div>
                                 <div className="col-6">
-                                    <span className="text-muted">Nguồn gốc xuất xứ:</span>
-                                    <div className="fw-semibold text-dark">{getProduct.origin || 'Đà Lạt, Lâm Đồng'}</div>
+                                    <span className="text-muted">Origin:</span>
+                                    <div className="fw-semibold text-dark">{getProduct.origin || 'Green Valley Certified Organic Farm'}</div>
                                 </div>
                                 <div className="col-6 mt-2">
-                                    <span className="text-muted">Hạn sử dụng:</span>
-                                    <div className="fw-semibold text-dark">{getProduct.expiry || '3 - 5 ngày (Mát 4-8°C)'}</div>
+                                    <span className="text-muted">Shelf Life:</span>
+                                    <div className="fw-semibold text-dark">{getProduct.expiry || '3 - 5 days (Chilled 4-8°C)'}</div>
                                 </div>
                                 <div className="col-6 mt-2">
-                                    <span className="text-muted">Danh mục:</span>
+                                    <span className="text-muted">Category:</span>
                                     <div>
                                         <Link to={`/shop-category/${getProduct.idCategory}`} className="fw-semibold text-primary text-decoration-none">
                                             {categoryName}
@@ -259,7 +259,7 @@ function SingleProduct() {
                                     </div>
                                 </div>
                                 <div className="col-6 mt-2">
-                                    <span className="text-muted">Thương hiệu:</span>
+                                    <span className="text-muted">Brand:</span>
                                     <div className="fw-semibold text-dark">
                                         {brandName}
                                     </div>
@@ -270,13 +270,13 @@ function SingleProduct() {
                         {/* Quantity & Buy Now Buttons */}
                         <div className="cart-wrap mb-4">
                             <div className="d-flex align-items-center gap-3 mb-3">
-                                <label className="fw-semibold text-dark mb-0">Số lượng:</label>
+                                <label className="fw-semibold text-dark mb-0">Quantity:</label>
                                 <div className="input-group" style={{ width: '130px' }}>
                                     <button
                                         type="button"
                                         onClick={downQuantityInput}
                                         className="btn btn-outline-secondary btn-sm"
-                                        aria-label="Giảm"
+                                        aria-label="Decrease quantity"
                                     >
                                         -
                                     </button>
@@ -292,13 +292,13 @@ function SingleProduct() {
                                         type="button"
                                         onClick={upQuantityInput}
                                         className="btn btn-outline-secondary btn-sm"
-                                        aria-label="Tăng"
+                                        aria-label="Increase quantity"
                                     >
                                         +
                                     </button>
                                 </div>
                                 <span className="text-muted small">
-                                    (Tối đa 100 sản phẩm / đơn)
+                                    (Max 100 items per order)
                                 </span>
                             </div>
 
@@ -309,7 +309,7 @@ function SingleProduct() {
                                     className="btn btn-danger btn-lg px-4 py-3 fw-bold flex-grow-1"
                                 >
                                     <i className="fa-solid fa-bolt me-2"></i>
-                                    Mua ngay
+                                    Buy Now
                                 </button>
                                 <button
                                     type="button"
@@ -317,7 +317,7 @@ function SingleProduct() {
                                     className="btn btn-primary btn-lg px-4 py-3 fw-bold flex-grow-1"
                                 >
                                     <i className="fa-solid fa-cart-shopping me-2"></i>
-                                    Thêm vào giỏ hàng
+                                    Add to Cart
                                 </button>
                             </div>
                         </div>
@@ -326,20 +326,20 @@ function SingleProduct() {
                         <div className="border rounded-3 p-3 bg-white shadow-sm">
                             <h6 className="fw-bold text-dark mb-2">
                                 <i className="fa-solid fa-shield-halved text-success me-2"></i>
-                                Cam Kết Chất Lượng Từ FoodMart
+                                FoodMart Quality Guarantees
                             </h6>
                             <ul className="list-unstyled mb-0 small text-secondary">
                                 <li className="py-1 d-flex align-items-center">
                                     <i className="fa-solid fa-truck-fast text-primary me-2"></i>
-                                    <span>Giao hàng hỏa tốc trong 2 giờ tại khu vực nội thành.</span>
+                                    <span>Express 2-hour delivery available across metro areas.</span>
                                 </li>
                                 <li className="py-1 d-flex align-items-center">
                                     <i className="fa-solid fa-leaf text-success me-2"></i>
-                                    <span>100% Nông sản tươi sạch hái trong ngày, không tồn dư hóa chất.</span>
+                                    <span>100% farm-fresh organic produce harvested daily, chemical-free.</span>
                                 </li>
                                 <li className="py-1 d-flex align-items-center">
                                     <i className="fa-solid fa-rotate-left text-warning me-2"></i>
-                                    <span>Đổi trả miễn phí 1 - 1 ngay khi nhận nếu sản phẩm dập úng.</span>
+                                    <span>Free 1-for-1 replacement upon delivery if any item is damaged.</span>
                                 </li>
                             </ul>
                         </div>
@@ -356,19 +356,19 @@ function SingleProduct() {
             <section id="selling-product" className="single-product py-4 py-md-5">
                 <div className="container-fluid px-4">
                     <nav className="breadcrumb mb-4">
-                        <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                        <Link className="breadcrumb-item nav-link" to="/shop">Cửa hàng</Link>
+                        <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                        <Link className="breadcrumb-item nav-link" to="/shop">Shop</Link>
                         <span className="breadcrumb-item active" aria-current="page">
-                            {getProduct ? getProductName(getProduct) : 'Chi tiết sản phẩm'}
+                            {getProduct ? getProductName(getProduct) : 'Product Details'}
                         </span>
                     </nav>
 
                     {loading ? (
                         <div className="text-center py-5">
                             <div className="spinner-border text-primary" role="status">
-                                <span className="visually-hidden">Đang tải thông tin sản phẩm...</span>
+                                <span className="visually-hidden">Loading product details...</span>
                             </div>
-                            <p className="text-muted mt-2 small">Đang chuẩn bị dữ liệu sản phẩm...</p>
+                            <p className="text-muted mt-2 small">Preparing product details...</p>
                         </div>
                     ) : renderProduct()}
                 </div>

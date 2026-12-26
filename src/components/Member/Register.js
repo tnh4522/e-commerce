@@ -31,36 +31,36 @@ function Register() {
         let errorSubmit = {};
         let flag = true;
         if (getInput.name === '') {
-            errorSubmit.name = 'Vui lòng nhập họ và tên!';
+            errorSubmit.name = 'Please enter your full name!';
             flag = false;
         }
         if (getInput.email === '') {
-            errorSubmit.email = 'Vui lòng nhập địa chỉ email!';
+            errorSubmit.email = 'Please enter your email address!';
             flag = false;
         }
         if (getInput.password === '') {
-            errorSubmit.password = 'Vui lòng nhập mật khẩu!';
+            errorSubmit.password = 'Please enter your password!';
             flag = false;
         }
         if (getInput.phone === '') {
-            errorSubmit.phone = 'Vui lòng nhập số điện thoại!';
+            errorSubmit.phone = 'Please enter your phone number!';
             flag = false;
         }
         if (getInput.address === '') {
-            errorSubmit.address = 'Vui lòng nhập địa chỉ!';
+            errorSubmit.address = 'Please enter your address!';
             flag = false;
         }
         if (getInput.avatar === '') {
-            errorSubmit.avatar = 'Vui lòng chọn ảnh đại diện!';
+            errorSubmit.avatar = 'Please choose a profile avatar!';
             flag = false;
         } else if (getInput.file) {
             const typeFile = ['image/png', 'image/jpg', 'image/jpeg', 'image/svg'];
             if (typeFile.indexOf(getInput.file.type) === -1) {
-                errorSubmit.avatar = 'Định dạng ảnh không hợp lệ (hỗ trợ PNG, JPG, JPEG, SVG)!';
+                errorSubmit.avatar = 'Invalid image format (supported: PNG, JPG, JPEG, SVG)!';
                 flag = false;
             }
             else if (getInput.file.size > 1024 * 1024) {
-                errorSubmit.avatar = 'Dung lượng ảnh quá lớn (tối đa 1MB)!';
+                errorSubmit.avatar = 'Image file size is too large (max 1MB)!';
                 flag = false;
             }
         }
@@ -80,11 +80,11 @@ function Register() {
             }
             API.post('user/register', formData)
                 .then(res => {
-                    alert('Đăng ký tài khoản thành công! Vui lòng đăng nhập.');
+                    alert('Account registered successfully! Please sign in.');
                     navigate('/login');
                 })
                 .catch(err => {
-                    errorSubmit.email = err.response?.data?.message || 'Đăng ký không thành công. Vui lòng thử lại!';
+                    errorSubmit.email = err.response?.data?.message || 'Registration failed. Please try again!';
                     setError(errorSubmit);
                 });
         }
@@ -111,11 +111,11 @@ function Register() {
             <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
                 <div className="container-fluid">
                     <div className="d-flex justify-content-between">
-                        <h1 className="page-title pb-2">Đăng ký</h1>
+                        <h1 className="page-title pb-2">Register</h1>
                         <nav className="breadcrumb fs-6">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/shop">Trang</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Đăng ký</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/shop">Shop</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Register</span>
                         </nav>
                     </div>
                 </div>
@@ -124,36 +124,36 @@ function Register() {
                 <div className="container-sm">
                     <div className="row justify-content-center">
                         <div className="col-lg-4 p-5 border shadow-sm rounded-3 bg-white">
-                            <h5 className="text-uppercase mb-4 fw-bold">Tạo tài khoản mới</h5>
+                            <h5 className="text-uppercase mb-4 fw-bold">Create a New Account</h5>
                             <form id="form" className="form-group flex-wrap" method='post' onSubmit={handleSubmit} encType='multipart/form-data'>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label">Họ và tên *</label>
-                                    <input type="text" name="name" placeholder="Nhập họ và tên..." className="form-control" onChange={handleInput} required autoFocus />
+                                    <label className="form-label">Full Name *</label>
+                                    <input type="text" name="name" placeholder="Enter your full name" className="form-control" onChange={handleInput} required autoFocus />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label">Địa chỉ email *</label>
-                                    <input type="email" name="email" placeholder="Nhập email..." className="form-control" aria-describedby="emailHelp" onChange={handleInput} required />
+                                    <label className="form-label">Email Address *</label>
+                                    <input type="email" name="email" placeholder="Enter your email address" className="form-control" aria-describedby="emailHelp" onChange={handleInput} required />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label">Mật khẩu *</label>
-                                    <input type="password" name="password" placeholder="Nhập mật khẩu..." className="form-control" onChange={handleInput} required />
+                                    <label className="form-label">Password *</label>
+                                    <input type="password" name="password" placeholder="Enter your password" className="form-control" onChange={handleInput} required />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label">Địa chỉ giao hàng *</label>
-                                    <input type="text" name="address" placeholder="Nhập địa chỉ nhận hàng..." className="form-control" onChange={handleInput} required />
+                                    <label className="form-label">Shipping Address *</label>
+                                    <input type="text" name="address" placeholder="Enter your shipping address" className="form-control" onChange={handleInput} required />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label">Số điện thoại *</label>
-                                    <input type="tel" name="phone" placeholder="Nhập số điện thoại..." className="form-control" onChange={handleInput} required />
+                                    <label className="form-label">Phone Number *</label>
+                                    <input type="tel" name="phone" placeholder="Enter your phone number" className="form-control" onChange={handleInput} required />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label">Ảnh đại diện *</label>
+                                    <label className="form-label">Profile Avatar *</label>
                                     <input type="file" name="avatar" className="form-control" onChange={handleInputFile} required />
                                 </div>
                                 <input type="hidden" name="level" onChange={handleInput} />
                                 <div className="col-12">
-                                    <button type="submit" name="submit" className="btn btn-primary text-uppercase w-100 py-2">Đăng ký tài khoản</button>
-                                    <p className="mt-3 mb-0 text-center">Đã có tài khoản? <Link to="/login">Đăng nhập tại đây</Link></p>
+                                    <button type="submit" name="submit" className="btn btn-primary text-uppercase w-100 py-2">Create Account</button>
+                                    <p className="mt-3 mb-0 text-center">Already have an account? <Link to="/login">Sign in here</Link></p>
                                 </div>
                             </form>
                             <FormError error={getError} />

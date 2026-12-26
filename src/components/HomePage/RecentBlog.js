@@ -50,9 +50,9 @@ function RecentBlog() {
             <div className="container-fluid">
                 <div className="row">
                     <div className="section-header d-flex align-items-center justify-content-between my-5">
-                        <h2 className="section-title">Bài viết mới nhất</h2>
+                        <h2 className="section-title">Our Recent Blog</h2>
                         <div className="btn-wrap align-right">
-                            <Link to="/blog" className="d-flex align-items-center nav-link">Xem tất cả bài viết <svg width={24} height={24}><use xlinkHref="#arrow-right" /></svg></Link>
+                            <Link to="/blog" className="d-flex align-items-center nav-link">Read All Articles <svg width={24} height={24}><use xlinkHref="#arrow-right" /></svg></Link>
                         </div>
                     </div>
                 </div>

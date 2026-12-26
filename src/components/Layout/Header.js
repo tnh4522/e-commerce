@@ -48,16 +48,16 @@ function Header() {
             return (
                 <ul className="d-flex justify-content-end list-unstyled m-0" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around' }}>
                     <li className="dropdown" style={{ display: 'flex', alignItems: 'center' }}>
-                        <span>Xin chào, {user.name}</span>
-                        <button type="button" className="p-2 mx-2 dropdown-toggle border-0 bg-transparent" id="user" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu tài khoản">
+                        <span>Hello, {user.name}</span>
+                        <button type="button" className="p-2 mx-2 dropdown-toggle border-0 bg-transparent" id="user" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
                             <svg width={24} height={24} viewBox="0 0 24 24"><use xlinkHref="#user" /></svg>
                         </button>
                         <ul className="dropdown-menu" aria-labelledby="user">
-                            <li><Link to="/account" className="dropdown-item">Tài khoản của tôi</Link></li>
-                            <li><Link to="/wish-list" className="dropdown-item">Danh sách yêu thích</Link></li>
-                            <li><Link to="/cart" className="dropdown-item">Giỏ hàng</Link></li>
-                            <li><Link to="/order" className="dropdown-item">Đơn hàng của tôi</Link></li>
-                            <li><Link to="/login" className="dropdown-item" onClick={handleLogout}>Đăng xuất</Link></li>
+                            <li><Link to="/account" className="dropdown-item">My Account</Link></li>
+                            <li><Link to="/wish-list" className="dropdown-item">Wishlist</Link></li>
+                            <li><Link to="/cart" className="dropdown-item">Shopping Cart</Link></li>
+                            <li><Link to="/order" className="dropdown-item">My Orders</Link></li>
+                            <li><Link to="/login" className="dropdown-item" onClick={handleLogout}>Sign Out</Link></li>
                         </ul>
                     </li>
                     <li>
@@ -72,12 +72,12 @@ function Header() {
             return (
                 <ul className="d-flex justify-content-end list-unstyled m-0">
                     <li>
-                        <Link to="/login" className="rounded-circle p-2 mx-1">
+                        <Link to="/login" className="rounded-circle p-2 mx-1" aria-label="Sign in">
                             <svg width={24} height={24} viewBox="0 0 24 24"><use xlinkHref="#user" /></svg>
                         </Link>
                     </li>
                     <li>
-                        <Link to="/cart" className="rounded-circle p-2 mx-2">
+                        <Link to="/cart" className="rounded-circle p-2 mx-2" aria-label="Shopping cart">
                             <svg width={30} height={30} viewBox="0 0 24 24"><use xlinkHref="#cart" /></svg>
                             <div className="cart-total-item badge position-absolute top-5 start-5 bg-primary rounded-pill">{cartCount}</div>
                         </Link>
@@ -132,10 +132,6 @@ function Header() {
     return (
         <div>
             <div>
-                {/* <div className="preloader-wrapper">
-                    <div className="preloader">
-                    </div>
-                </div> */}
                 <div className="offcanvas offcanvas-end" data-bs-scroll="true" tabIndex={-1} id="offcanvasSearch">
                     <div className="offcanvas-header justify-content-center">
                         <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" />
@@ -143,11 +139,11 @@ function Header() {
                     <div className="offcanvas-body">
                         <div className="order-md-last">
                             <h4 className="d-flex justify-content-between align-items-center mb-3">
-                                <span className="text-primary">Tìm kiếm</span>
+                                <span className="text-primary">Search</span>
                             </h4>
                             <form role="search" className="d-flex mt-3 gap-0" onSubmit={(e) => e.preventDefault()}>
-                                <input className="form-control rounded-start rounded-0 bg-light" type="text" placeholder="Bạn đang tìm kiếm sản phẩm gì?" aria-label="Bạn đang tìm kiếm sản phẩm gì?" />
-                                <button className="btn btn-dark rounded-end rounded-0" type="submit">Tìm</button>
+                                <input className="form-control rounded-start rounded-0 bg-light" type="text" placeholder="What are you looking for?" aria-label="What are you looking for?" />
+                                <button className="btn btn-dark rounded-end rounded-0" type="submit">Search</button>
                             </form>
                         </div>
                     </div>
@@ -159,7 +155,7 @@ function Header() {
                         <div className="col-sm-4 col-lg-3 text-center text-sm-start">
                             <div className="main-logo">
                                 <Link to="/">
-                                    <img src={require('../../images/logo.png')} alt="logo" className="img-fluid" />
+                                    <img src={require('../../images/logo.png')} alt="FoodMart logo" className="img-fluid" />
                                 </Link>
                             </div>
                         </div>
@@ -167,7 +163,7 @@ function Header() {
                             <div className="search-bar row bg-light p-2 my-2 rounded-4">
                                 <div className="col-11 col-md-11">
                                     <form id="search-form" className="text-center" onSubmit={(e) => e.preventDefault()}>
-                                        <input type="text" className="form-control border-0 bg-transparent" placeholder="Tìm kiếm hơn 20.000 sản phẩm hữu cơ tươi ngon..." onChange={searchFilter} onBlur={handleBlur} />
+                                        <input type="text" className="form-control border-0 bg-transparent" placeholder="Search for more than 20,000 fresh organic products..." onChange={searchFilter} onBlur={handleBlur} />
                                         <div className="col-sm-4 search-results position-absolute bg-light z-3">
                                             <ul className="list-unstyled m-0 p-0">
                                                 {renderData()}
@@ -176,7 +172,7 @@ function Header() {
                                     </form>
                                 </div>
                                 <div className="col-1">
-                                    <button type="button" className="rounded-circle bg-light p-2 mx-1 border-0" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSearch" aria-controls="offcanvasSearch" aria-label="Mở tìm kiếm">
+                                    <button type="button" className="rounded-circle bg-light p-2 mx-1 border-0" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSearch" aria-controls="offcanvasSearch" aria-label="Open search">
                                         <svg width={24} height={24} viewBox="0 0 24 24"><use xlinkHref="#search" /></svg>
                                     </button>
                                 </div>
@@ -196,52 +192,52 @@ function Header() {
                                 </button>
                                 <div className="offcanvas offcanvas-end" tabIndex={-1} id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
                                     <div className="offcanvas-header justify-content-center">
-                                        <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng" />
+                                        <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" />
                                     </div>
                                     <div className="offcanvas-body">
                                         <select className="filter-categories border-0 mb-0 me-5" onChange={(e) => { if (e.target.value) navigate('/shop-category/' + e.target.value); }} defaultValue="">
-                                            <option value="" disabled>Danh mục sản phẩm</option>
+                                            <option value="" disabled>Shop by Department</option>
                                             {categories.map((c) => (
                                                 <option key={c.id} value={c.id}>{getCategoryName(c.category)}</option>
                                             ))}
                                         </select>
                                         <ul className="navbar-nav justify-content-end menu-list list-unstyled d-flex gap-md-3 mb-0">
                                             <li className="nav-item active">
-                                                <Link to="/" className="nav-link">Trang chủ</Link>
+                                                <Link to="/" className="nav-link">Home</Link>
                                             </li>
                                             <li className="nav-item dropdown">
-                                                <Link to="/shop" className="nav-link">Cửa hàng</Link>
+                                                <Link to="/shop" className="nav-link">Shop</Link>
                                             </li>
                                             <li className="nav-item">
-                                                <Link to="/blog" className="nav-link">Bài viết</Link>
+                                                <Link to="/blog" className="nav-link">Blog</Link>
                                             </li>
                                             <li className="nav-item">
-                                                <Link to="/gemini-modal" className="nav-link">Gợi ý món ngon</Link>
+                                                <Link to="/gemini-modal" className="nav-link">AI Recipe Finder</Link>
                                             </li>
                                             <li className="nav-item">
-                                                <Link to="/contact" className="nav-link">Liên hệ</Link>
+                                                <Link to="/contact" className="nav-link">Contact</Link>
                                             </li>
                                             {checkAuthenticate() === 1 ?
                                                 <li className="nav-item dropdown">
-                                                    <Link to="/admin" className="nav-link dropdown-toggle" role="button" id="pages" data-bs-toggle="dropdown" aria-expanded="false">Quản trị</Link>
+                                                    <Link to="/admin" className="nav-link dropdown-toggle" role="button" id="pages" data-bs-toggle="dropdown" aria-expanded="false">Admin</Link>
                                                     <ul className="dropdown-menu" aria-labelledby="pages">
-                                                        <li><Link to="/admin" className="dropdown-item">Quản lý người dùng</Link></li>
-                                                        <li><Link to="/admin/manage-blog" className="dropdown-item">Quản lý bài viết</Link></li>
-                                                        <li><Link to="/admin/add-blog" className="dropdown-item">Thêm bài viết mới</Link></li>
+                                                        <li><Link to="/admin" className="dropdown-item">Manage Users</Link></li>
+                                                        <li><Link to="/admin/manage-blog" className="dropdown-item">Manage Blogs</Link></li>
+                                                        <li><Link to="/admin/add-blog" className="dropdown-item">Add New Post</Link></li>
                                                     </ul>
                                                 </li> : ''}
                                             {checkAuthenticate() === 2 ?
                                                 <li className="nav-item dropdown">
-                                                    <Link to="/seller" className="nav-link dropdown-toggle" role="button" id="pages" data-bs-toggle="dropdown" aria-expanded="false">Kênh người bán</Link>
+                                                    <Link to="/seller" className="nav-link dropdown-toggle" role="button" id="pages" data-bs-toggle="dropdown" aria-expanded="false">Seller Center</Link>
                                                     <ul className="dropdown-menu" aria-labelledby="pages">
-                                                        <li><Link to="/seller" className="dropdown-item">Quản lý sản phẩm</Link></li>
-                                                        <li><Link to="/seller/manage-order" className="dropdown-item">Quản lý đơn hàng</Link></li>
-                                                        <li><Link to="/seller/add-product" className="dropdown-item">Thêm sản phẩm mới</Link></li>
+                                                        <li><Link to="/seller" className="dropdown-item">Manage Products</Link></li>
+                                                        <li><Link to="/seller/manage-order" className="dropdown-item">Manage Orders</Link></li>
+                                                        <li><Link to="/seller/add-product" className="dropdown-item">Add New Product</Link></li>
                                                     </ul>
                                                 </li> : ''
                                             }
                                             <li className="nav-item">
-                                                <Link to="/about" className="nav-link">Giới thiệu</Link>
+                                                <Link to="/about" className="nav-link">About</Link>
                                             </li>
                                         </ul>
                                     </div>

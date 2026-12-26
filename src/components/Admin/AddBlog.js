@@ -58,7 +58,7 @@ function AddBlog() {
           setError('');
           navigate('/admin/manage-blog');
         } else {
-          setError(response.data?.error || 'Thêm bài viết thất bại');
+          setError(response.data?.error || 'Failed to add blog post');
         }
       })
       .catch((error) => {
@@ -75,11 +75,11 @@ function AddBlog() {
       <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
         <div className="container-fluid">
           <div className="d-flex justify-content-between">
-            <h1 className="page-title pb-2">Thêm bài viết mới</h1>
+            <h1 className="page-title pb-2">Add New Blog Post</h1>
             <nav className="breadcrumb fs-6">
-              <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-              <Link className="breadcrumb-item nav-link" to="/admin">Quản trị</Link>
-              <span className="breadcrumb-item active" aria-current="page">Thêm bài viết</span>
+              <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+              <Link className="breadcrumb-item nav-link" to="/admin">Admin</Link>
+              <span className="breadcrumb-item active" aria-current="page">Add Post</span>
             </nav>
           </div>
         </div>
@@ -88,36 +88,36 @@ function AddBlog() {
         <div className="container-sm">
           <form className='row g-3 p-4 border shadow-sm rounded-3 bg-white needs-validation was-validated' noValidate method='post' onSubmit={handleSubmit}>
             <div className='col-md-12'>
-              <label className="form-label fw-semibold">Tiêu đề bài viết *</label>
-              <input className='form-control' type="text" name="title" onChange={handleChange} placeholder="Nhập tiêu đề hấp dẫn cho bài viết..." required />
+              <label className="form-label fw-semibold">Post Title *</label>
+              <input className='form-control' type="text" name="title" onChange={handleChange} placeholder="Enter an engaging title for the post..." required />
               <div className="invalid-feedback">
-                Vui lòng nhập tiêu đề bài viết.
+                Please enter a post title.
               </div>
             </div>
             <div className='col-md-12'>
-              <label className="form-label fw-semibold">Tóm tắt ngắn (Description) *</label>
-              <input className='form-control' type="text" name="description" onChange={handleChange} placeholder="Mô tả tóm tắt ngắn về bài viết..." required />
+              <label className="form-label fw-semibold">Short Description *</label>
+              <input className='form-control' type="text" name="description" onChange={handleChange} placeholder="Write a brief summary of the post..." required />
               <div className="invalid-feedback">
-                Vui lòng nhập tóm tắt nội dung.
+                Please enter a short description.
               </div>
             </div>
             <div className='col-md-12'>
-              <label className="form-label fw-semibold">Hình ảnh minh họa *</label>
+              <label className="form-label fw-semibold">Featured Image *</label>
               <input className='form-control' type="file" name='image' onChange={handleChangeImage} accept=".png, .jpg, .jpeg" required />
               <div className="invalid-feedback">
-                Vui lòng chọn hình ảnh minh họa cho bài viết.
+                Please select a featured image for the post.
               </div>
             </div>
             <div className='col-md-12'>
-              <label className="form-label fw-semibold">Nội dung chi tiết bài viết *</label>
-              <textarea className='form-control' name="content" rows={6} onChange={handleChange} placeholder="Nội dung bài viết (hỗ trợ định dạng HTML)..." required></textarea>
+              <label className="form-label fw-semibold">Post Content *</label>
+              <textarea className='form-control' name="content" rows={6} onChange={handleChange} placeholder="Write the full article content (HTML supported)..." required></textarea>
               <div className="invalid-feedback">
-                Vui lòng nhập nội dung chi tiết bài viết.
+                Please enter the post content.
               </div>
             </div>
             <div className="d-flex gap-2 mt-4">
-              <button type="submit" className="btn btn-primary px-4 py-2">Thêm bài viết</button>
-              <button type="button" className="btn btn-secondary px-4 py-2" onClick={turnBackButton}>Quay lại</button>
+              <button type="submit" className="btn btn-primary px-4 py-2">Publish Post</button>
+              <button type="button" className="btn btn-secondary px-4 py-2" onClick={turnBackButton}>Go Back</button>
             </div>
           </form>
           <div className='col-md-12 mt-3'>

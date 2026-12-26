@@ -31,7 +31,7 @@ function ManageOrders() {
                 <tr>
                     <td colSpan="9" className="text-center py-4 text-muted">
                         <div className="spinner-border text-primary spinner-border-sm me-2" role="status"></div>
-                        Đang tải danh sách đơn hàng...
+                        Loading orders...
                     </td>
                 </tr>
             );
@@ -42,7 +42,7 @@ function ManageOrders() {
                 <tr>
                     <td colSpan="9" className="text-center py-5 text-muted">
                         <i className="fa-solid fa-receipt fa-2x mb-2 d-block"></i>
-                        Hiện tại chưa có đơn đặt hàng nào trong hệ thống.
+                        No customer orders found in the system yet.
                     </td>
                 </tr>
             );
@@ -52,20 +52,20 @@ function ManageOrders() {
             return (
                 <tr key={key} className="align-middle">
                     <td className="fw-bold text-primary">#{value.id}</td>
-                    <td className="fw-semibold text-dark">{value.name || 'Khách hàng'}</td>
+                    <td className="fw-semibold text-dark">{value.name || 'Customer'}</td>
                     <td className="small text-muted">{value.email}</td>
                     <td className="small">{value.phone}</td>
                     <td className="small text-truncate" style={{ maxWidth: '220px' }} title={value.address}>
                         {value.address}
                     </td>
-                    <td><span className="badge bg-light text-secondary border">KH #{value.userId}</span></td>
+                    <td><span className="badge bg-light text-secondary border">CUST #{value.userId}</span></td>
                     <td className="fw-bold text-success">
                         {formatCurrency(value.total)}
                     </td>
-                    <td className="small text-muted">{value.updatedAt || 'Hôm nay'}</td>
+                    <td className="small text-muted">{value.updatedAt || 'Today'}</td>
                     <td>
-                        <Link to={`/order/detail`} className="btn btn-sm btn-outline-primary">
-                            <i className="fa fa-eye me-1"></i> Xem chi tiết
+                        <Link to={`/order/detail`} state={value} className="btn btn-sm btn-outline-primary">
+                            <i className="fa fa-eye me-1"></i> View Details
                         </Link>
                     </td>
                 </tr>
@@ -79,17 +79,17 @@ function ManageOrders() {
                 <div className="container-fluid px-4">
                     <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
                         <div>
-                            <h1 className="page-title pb-1 mb-0">Quản Lý Đơn Hàng</h1>
-                            <p className="text-muted small mb-0">Theo dõi thông tin thanh toán và trạng thái giao hàng</p>
+                            <h1 className="page-title pb-1 mb-0">Order Management</h1>
+                            <p className="text-muted small mb-0">Track customer payments and delivery fulfillment status</p>
                         </div>
                         <div className="d-flex align-items-center gap-3">
                             <Link to="/seller" className="btn btn-outline-secondary">
-                                <i className="fa fa-arrow-left me-1"></i> Quản lý sản phẩm
+                                <i className="fa fa-arrow-left me-1"></i> Manage Products
                             </Link>
                             <nav className="breadcrumb fs-6 mb-0">
-                                <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                                <Link className="breadcrumb-item nav-link" to="/seller">Kênh người bán</Link>
-                                <span className="breadcrumb-item active" aria-current="page">Đơn hàng</span>
+                                <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                                <Link className="breadcrumb-item nav-link" to="/seller">Seller Center</Link>
+                                <span className="breadcrumb-item active" aria-current="page">Orders</span>
                             </nav>
                         </div>
                     </div>
@@ -101,22 +101,22 @@ function ManageOrders() {
                     <div className="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
                         <h5 className="mb-0 fw-bold text-dark">
                             <i className="fa-solid fa-receipt me-2 text-primary"></i>
-                            Tất Cả Đơn Đặt Hàng ({getData.length})
+                            All Orders ({getData.length})
                         </h5>
                     </div>
                     <div className="table-responsive">
                         <table className="table table-hover align-middle mb-0">
                             <thead className="table-light">
                                 <tr>
-                                    <th scope="col">Mã đơn</th>
-                                    <th scope="col">Khách hàng</th>
+                                    <th scope="col">Order ID</th>
+                                    <th scope="col">Customer</th>
                                     <th scope="col">Email</th>
-                                    <th scope="col">Số điện thoại</th>
-                                    <th scope="col">Địa chỉ nhận hàng</th>
-                                    <th scope="col">Mã khách</th>
-                                    <th scope="col">Tổng tiền</th>
-                                    <th scope="col">Thời gian</th>
-                                    <th scope="col">Thao tác</th>
+                                    <th scope="col">Phone</th>
+                                    <th scope="col">Shipping Address</th>
+                                    <th scope="col">Customer ID</th>
+                                    <th scope="col">Total</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Action</th>
                                 </tr>
                             </thead>
                             <tbody>

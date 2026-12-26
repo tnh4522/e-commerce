@@ -42,7 +42,7 @@ export default function OrderList() {
 
     const renderData = () => {
         return orderList.map((value, key) => ({
-            title: new Date(value.date).toLocaleDateString() + ' - ' + new Date(value.date).toLocaleTimeString(),
+            title: new Date(value.date).toLocaleDateString('en-US') + ' - ' + new Date(value.date).toLocaleTimeString('en-US'),
             subTitle: <Tag color="#5BD8A6">{value.description}</Tag>,
             avatar:
                 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfz3upZJUzgki4bn27faJf6gPIIo7Yo5HxZg&s',
@@ -78,15 +78,15 @@ export default function OrderList() {
                         >
                             <TruckOutlined />
                             <Progress percent={70} size="small" style={{ width: 250 }} showInfo={false} status='success' />
-                            <Text type="success">Đang vận chuyển</Text>
+                            <Text type="success">In Transit</Text>
                         </Flex>
                     </div>
                     <div style={{ width: 230 }}>
-                        <p>Phương thức thanh toán: <Text type="warning">{value.paymentMethod}</Text></p>
-                        <p>Trạng thái: <Badge status="success" text={value.status} style={{ marginLeft: 10 }} /></p>
+                        <p>Payment Method: <Text type="warning">{value.paymentMethod}</Text></p>
+                        <p>Status: <Badge status="success" text={value.status} style={{ marginLeft: 10 }} /></p>
                         <Row gutter={16}>
                             <Col span={12}>
-                                <Statistic title="Tổng tiền" value={value.total} formatter={(val) => formatCurrency(val)} />
+                                <Statistic title="Order Total" value={value.total} formatter={(val) => formatCurrency(val)} />
                             </Col>
                         </Row>
                         <ConfigProvider
@@ -102,7 +102,7 @@ export default function OrderList() {
                             }}
                         >
                             <Button type="primary" size="large" style={{ marginRight: 10 }}>
-                                <Link to={`/order/detail`} state={value}>Xem chi tiết</Link>
+                                <Link to={`/order/detail`} state={value}>View Details</Link>
                             </Button>
                         </ConfigProvider>
                         <ConfigProvider
@@ -118,7 +118,7 @@ export default function OrderList() {
                             }}
                         >
                             <Button type="primary" size="large" style={{ marginTop: 20 }}>
-                                <Link to="/shop" style={{ color: 'white' }}>Mua lại</Link>
+                                <Link to="/shop" style={{ color: 'white' }}>Buy Again</Link>
                             </Button>
                         </ConfigProvider>
                     </div>
@@ -132,11 +132,11 @@ export default function OrderList() {
             <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
                 <div className="container-fluid">
                     <div className="d-flex justify-content-between">
-                        <h1 className="page-title pb-2">Đơn hàng của tôi</h1>
+                        <h1 className="page-title pb-2">My Orders</h1>
                         <nav className="breadcrumb fs-6">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/shop">Trang</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Đơn hàng</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/shop">Shop</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Orders</span>
                         </nav>
                     </div>
                 </div>

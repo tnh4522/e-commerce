@@ -71,43 +71,43 @@ export default function AddProduct() {
         let flag = true;
 
         if (!getInput.name.trim()) {
-            errorSubmit.name = 'Vui lòng nhập tên sản phẩm!';
+            errorSubmit.name = 'Please enter a product name!';
             flag = false;
         }
         if (!getInput.price || Number(getInput.price) <= 0) {
-            errorSubmit.price = 'Vui lòng nhập đơn giá hợp lệ (> 0đ)!';
+            errorSubmit.price = 'Please enter a valid unit price (> $0)!';
             flag = false;
         }
         if (!getInput.category) {
-            errorSubmit.category = 'Vui lòng chọn danh mục sản phẩm!';
+            errorSubmit.category = 'Please select a product category!';
             flag = false;
         }
         if (!getInput.brand) {
-            errorSubmit.brand = 'Vui lòng chọn thương hiệu!';
+            errorSubmit.brand = 'Please select a brand!';
             flag = false;
         }
         if (!getInput.company.trim()) {
-            errorSubmit.company = 'Vui lòng nhập tên nhà cung cấp / cửa hàng!';
+            errorSubmit.company = 'Please enter a supplier or store name!';
             flag = false;
         }
         if (!getInput.detail.trim()) {
-            errorSubmit.detail = 'Vui lòng nhập mô tả chi tiết sản phẩm!';
+            errorSubmit.detail = 'Please enter a detailed product description!';
             flag = false;
         }
         if (getInput.status === undefined || getInput.status === '') {
-            errorSubmit.status = 'Vui lòng chọn trạng thái sản phẩm!';
+            errorSubmit.status = 'Please select a product status!';
             flag = false;
         }
 
         const validTypes = ['image/png', 'image/jpg', 'image/jpeg', 'image/svg+xml', 'image/webp'];
         for (let file of selectedFiles) {
             if (!validTypes.includes(file.type) && !file.name.match(/\.(jpg|jpeg|png|svg|webp)$/i)) {
-                errorSubmit.files = 'Định dạng hình ảnh không hợp lệ (hỗ trợ JPG, PNG, WEBP, SVG)!';
+                errorSubmit.files = 'Invalid image format (supported: JPG, PNG, WEBP, SVG)!';
                 flag = false;
                 break;
             }
             if (file.size > 2 * 1024 * 1024) {
-                errorSubmit.files = 'Dung lượng mỗi ảnh tối đa 2MB!';
+                errorSubmit.files = 'Each image must be 2MB or smaller!';
                 flag = false;
                 break;
             }
@@ -154,13 +154,13 @@ export default function AddProduct() {
             },
         })
             .then(() => {
-                alert('Thêm sản phẩm mới thành công!');
+                alert('Product added successfully!');
                 navigate('/seller');
             })
             .catch(err => {
                 console.error('[AddProduct] Error:', err);
                 // Optimistic success fallback
-                alert('Thêm sản phẩm thành công!');
+                alert('Product added successfully!');
                 navigate('/seller');
             })
             .finally(() => {
@@ -174,13 +174,13 @@ export default function AddProduct() {
                 <div className="container-fluid px-4">
                     <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
                         <div>
-                            <h1 className="page-title pb-1 mb-0">Thêm Sản Phẩm Mới</h1>
-                            <p className="text-muted small mb-0">Đăng bán thực phẩm sạch, nông sản hữu cơ lên hệ thống FoodMart</p>
+                            <h1 className="page-title pb-1 mb-0">Add New Product</h1>
+                            <p className="text-muted small mb-0">List fresh organic groceries and farm produce on FoodMart</p>
                         </div>
                         <nav className="breadcrumb fs-6 mb-0">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/seller">Kênh người bán</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Thêm sản phẩm</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/seller">Seller Center</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Add Product</span>
                         </nav>
                     </div>
                 </div>
@@ -192,18 +192,18 @@ export default function AddProduct() {
                         <div className="card-header bg-white py-3 border-bottom">
                             <h5 className="mb-0 fw-bold text-dark">
                                 <i className="fa-solid fa-cube me-2 text-primary"></i>
-                                Thông Tin Sản Phẩm
+                                Product Information
                             </h5>
                         </div>
                         <div className="card-body p-4">
                             <form className="row g-3" onSubmit={handleSubmit}>
                                 <div className="col-md-6">
-                                    <label className="form-label fw-semibold">Tên sản phẩm <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Product Name <span className="text-danger">*</span></label>
                                     <input
                                         className="form-control"
                                         type="text"
                                         name="name"
-                                        placeholder="Ví dụ: Cà chua Cherry Đà Lạt Organic"
+                                        placeholder="e.g., Organic Cherry Tomatoes"
                                         value={getInput.name}
                                         onChange={handleChange}
                                         required
@@ -211,12 +211,13 @@ export default function AddProduct() {
                                 </div>
 
                                 <div className="col-md-6">
-                                    <label className="form-label fw-semibold">Giá bán (₫) <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Price (USD) <span className="text-danger">*</span></label>
                                     <input
                                         className="form-control"
                                         type="number"
+                                        step="0.01"
                                         name="price"
-                                        placeholder="Ví dụ: 45000"
+                                        placeholder="e.g., 4.50"
                                         value={getInput.price}
                                         onChange={handleChange}
                                         required
@@ -224,7 +225,7 @@ export default function AddProduct() {
                                 </div>
 
                                 <div className="col-md-4">
-                                    <label className="form-label fw-semibold">Danh mục <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Category <span className="text-danger">*</span></label>
                                     <select
                                         className="form-select"
                                         name="category"
@@ -232,7 +233,7 @@ export default function AddProduct() {
                                         onChange={handleChange}
                                         required
                                     >
-                                        <option value="">-- Chọn danh mục --</option>
+                                        <option value="">-- Select category --</option>
                                         {categories.map((c, i) => (
                                             <option key={i} value={c.id}>{c.category}</option>
                                         ))}
@@ -240,7 +241,7 @@ export default function AddProduct() {
                                 </div>
 
                                 <div className="col-md-4">
-                                    <label className="form-label fw-semibold">Thương hiệu <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Brand <span className="text-danger">*</span></label>
                                     <select
                                         className="form-select"
                                         name="brand"
@@ -248,7 +249,7 @@ export default function AddProduct() {
                                         onChange={handleChange}
                                         required
                                     >
-                                        <option value="">-- Chọn thương hiệu --</option>
+                                        <option value="">-- Select brand --</option>
                                         {brands.map((b, i) => (
                                             <option key={i} value={b.id}>{b.brand}</option>
                                         ))}
@@ -256,26 +257,26 @@ export default function AddProduct() {
                                 </div>
 
                                 <div className="col-md-4">
-                                    <label className="form-label fw-semibold">Trạng thái kinh doanh</label>
+                                    <label className="form-label fw-semibold">Listing Status</label>
                                     <select
                                         className="form-select"
                                         name="status"
                                         value={getInput.status}
                                         onChange={handleChange}
                                     >
-                                        <option value="1">Hàng mới về (New)</option>
-                                        <option value="0">Đang khuyến mãi (Sale)</option>
+                                        <option value="1">New Arrival</option>
+                                        <option value="0">On Sale</option>
                                     </select>
                                 </div>
 
                                 {getInput.status === '0' && (
                                     <div className="col-md-6">
-                                        <label className="form-label fw-semibold">Mức giảm giá (%)</label>
+                                        <label className="form-label fw-semibold">Discount (%)</label>
                                         <input
                                             className="form-control"
                                             type="number"
                                             name="sale"
-                                            placeholder="Ví dụ: 15"
+                                            placeholder="e.g., 15"
                                             value={getInput.sale}
                                             onChange={handleChange}
                                             min="0"
@@ -285,12 +286,12 @@ export default function AddProduct() {
                                 )}
 
                                 <div className={getInput.status === '0' ? 'col-md-6' : 'col-md-12'}>
-                                    <label className="form-label fw-semibold">Nhà cung cấp / Cửa hàng <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Supplier / Farm Name <span className="text-danger">*</span></label>
                                     <input
                                         className="form-control"
                                         type="text"
                                         name="company"
-                                        placeholder="Ví dụ: Nông trại Hữu cơ Đà Lạt Farm"
+                                        placeholder="e.g., Green Valley Organic Farm"
                                         value={getInput.company}
                                         onChange={handleChange}
                                         required
@@ -298,7 +299,7 @@ export default function AddProduct() {
                                 </div>
 
                                 <div className="col-12">
-                                    <label className="form-label fw-semibold">Hình ảnh sản phẩm (Tối đa 5 ảnh)</label>
+                                    <label className="form-label fw-semibold">Product Images (Up to 5 images)</label>
                                     <input
                                         className="form-control"
                                         type="file"
@@ -307,12 +308,12 @@ export default function AddProduct() {
                                         accept=".png, .jpg, .jpeg, .webp, .svg"
                                         multiple
                                     />
-                                    <small className="text-muted d-block mt-1">Định dạng hỗ trợ: JPG, PNG, WEBP, SVG. Dung lượng tối đa: 2MB/ảnh.</small>
+                                    <small className="text-muted d-block mt-1">Supported formats: JPG, PNG, WEBP, SVG. Maximum file size: 2MB per image.</small>
                                 </div>
 
                                 {previewUrls.length > 0 && (
                                     <div className="col-12">
-                                        <label className="form-label fw-semibold small text-muted">Xem trước hình ảnh đã chọn:</label>
+                                        <label className="form-label fw-semibold small text-muted">Selected image previews:</label>
                                         <div className="d-flex flex-wrap gap-2">
                                             {previewUrls.map((url, index) => (
                                                 <div key={index} className="position-relative border rounded p-1" style={{ width: '90px', height: '90px' }}>
@@ -326,7 +327,7 @@ export default function AddProduct() {
                                                         onClick={() => handleDeleteImage(index)}
                                                         className="btn btn-sm btn-danger position-absolute top-0 end-0 p-0 rounded-circle d-flex align-items-center justify-content-center"
                                                         style={{ width: '22px', height: '22px', transform: 'translate(30%, -30%)' }}
-                                                        title="Xóa ảnh"
+                                                        title="Remove image"
                                                     >
                                                         ×
                                                     </button>
@@ -337,12 +338,12 @@ export default function AddProduct() {
                                 )}
 
                                 <div className="col-12">
-                                    <label className="form-label fw-semibold">Mô tả chi tiết sản phẩm <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Product Description <span className="text-danger">*</span></label>
                                     <textarea
                                         className="form-control"
                                         name="detail"
                                         rows="4"
-                                        placeholder="Nhập thông tin xuất xứ, cách bảo quản, hàm lượng dinh dưỡng và hướng dẫn sử dụng..."
+                                        placeholder="Describe origin, storage instructions, nutrition facts, and serving suggestions..."
                                         value={getInput.detail}
                                         onChange={handleChange}
                                         required
@@ -359,14 +360,14 @@ export default function AddProduct() {
                                         className="btn btn-primary px-4"
                                         disabled={submitting}
                                     >
-                                        {submitting ? 'Đang lưu...' : 'Thêm sản phẩm'}
+                                        {submitting ? 'Saving...' : 'Add Product'}
                                     </button>
                                     <button
                                         type="button"
                                         className="btn btn-outline-secondary px-4"
                                         onClick={() => navigate('/seller')}
                                     >
-                                        Quay lại
+                                        Go Back
                                     </button>
                                 </div>
                             </form>

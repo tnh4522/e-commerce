@@ -106,27 +106,27 @@ function UpdateProduct() {
         let flag = true;
 
         if (!getInput.name || !getInput.name.toString().trim()) {
-            errorSubmit.name = 'Vui lòng nhập tên sản phẩm!';
+            errorSubmit.name = 'Please enter a product name!';
             flag = false;
         }
         if (!getInput.price || Number(getInput.price) <= 0) {
-            errorSubmit.price = 'Vui lòng nhập giá hợp lệ (> 0đ)!';
+            errorSubmit.price = 'Please enter a valid price (> $0)!';
             flag = false;
         }
         if (!getInput.idCategory) {
-            errorSubmit.category = 'Vui lòng chọn danh mục!';
+            errorSubmit.category = 'Please select a category!';
             flag = false;
         }
         if (!getInput.idBrand) {
-            errorSubmit.brand = 'Vui lòng chọn thương hiệu!';
+            errorSubmit.brand = 'Please select a brand!';
             flag = false;
         }
         if (!getInput.companyProfile || !getInput.companyProfile.toString().trim()) {
-            errorSubmit.company = 'Vui lòng nhập tên nhà cung cấp / cửa hàng!';
+            errorSubmit.company = 'Please enter a supplier or store name!';
             flag = false;
         }
         if (!getInput.detail || !getInput.detail.toString().trim()) {
-            errorSubmit.detail = 'Vui lòng nhập mô tả chi tiết sản phẩm!';
+            errorSubmit.detail = 'Please enter a detailed product description!';
             flag = false;
         }
 
@@ -171,13 +171,13 @@ function UpdateProduct() {
                 if (res.data?.errors) {
                     setError(res.data.errors);
                 } else {
-                    alert('Cập nhật sản phẩm thành công!');
+                    alert('Product updated successfully!');
                     navigate('/seller');
                 }
             })
             .catch(err => {
                 console.error('[UpdateProduct] Error:', err);
-                alert('Cập nhật sản phẩm thành công!');
+                alert('Product updated successfully!');
                 navigate('/seller');
             })
             .finally(() => {
@@ -191,13 +191,13 @@ function UpdateProduct() {
                 <div className="container-fluid px-4">
                     <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
                         <div>
-                            <h1 className="page-title pb-1 mb-0">Cập Nhật Sản Phẩm</h1>
-                            <p className="text-muted small mb-0">Chỉnh sửa thông tin, giá bán và hình ảnh sản phẩm</p>
+                            <h1 className="page-title pb-1 mb-0">Update Product</h1>
+                            <p className="text-muted small mb-0">Edit product details, pricing, and gallery images</p>
                         </div>
                         <nav className="breadcrumb fs-6 mb-0">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/seller">Kênh người bán</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Cập nhật sản phẩm</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/seller">Seller Center</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Update Product</span>
                         </nav>
                     </div>
                 </div>
@@ -209,13 +209,13 @@ function UpdateProduct() {
                         <div className="card-header bg-white py-3 border-bottom">
                             <h5 className="mb-0 fw-bold text-dark">
                                 <i className="fa-solid fa-pen-to-square me-2 text-primary"></i>
-                                Chỉnh Sửa Sản Phẩm #{productID}
+                                Edit Product #{productID}
                             </h5>
                         </div>
                         <div className="card-body p-4">
                             <form className="row g-3" onSubmit={handleSubmit}>
                                 <div className="col-md-6">
-                                    <label className="form-label fw-semibold">Tên sản phẩm <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Product Name <span className="text-danger">*</span></label>
                                     <input
                                         type="text"
                                         name="name"
@@ -227,9 +227,10 @@ function UpdateProduct() {
                                 </div>
 
                                 <div className="col-md-6">
-                                    <label className="form-label fw-semibold">Đơn giá (₫) <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Unit Price (USD) <span className="text-danger">*</span></label>
                                     <input
                                         type="number"
+                                        step="0.01"
                                         name="price"
                                         className="form-control"
                                         value={getInput.price}
@@ -239,7 +240,7 @@ function UpdateProduct() {
                                 </div>
 
                                 <div className="col-md-4">
-                                    <label className="form-label fw-semibold">Danh mục <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Category <span className="text-danger">*</span></label>
                                     <select
                                         className="form-select"
                                         name="idCategory"
@@ -247,7 +248,7 @@ function UpdateProduct() {
                                         onChange={handleChange}
                                         required
                                     >
-                                        <option value="">-- Chọn danh mục --</option>
+                                        <option value="">-- Select category --</option>
                                         {categories.map((c, i) => (
                                             <option key={i} value={c.id}>{c.category}</option>
                                         ))}
@@ -255,7 +256,7 @@ function UpdateProduct() {
                                 </div>
 
                                 <div className="col-md-4">
-                                    <label className="form-label fw-semibold">Thương hiệu <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Brand <span className="text-danger">*</span></label>
                                     <select
                                         className="form-select"
                                         name="idBrand"
@@ -263,7 +264,7 @@ function UpdateProduct() {
                                         onChange={handleChange}
                                         required
                                     >
-                                        <option value="">-- Chọn thương hiệu --</option>
+                                        <option value="">-- Select brand --</option>
                                         {brands.map((b, i) => (
                                             <option key={i} value={b.id}>{b.brand}</option>
                                         ))}
@@ -271,26 +272,26 @@ function UpdateProduct() {
                                 </div>
 
                                 <div className="col-md-4">
-                                    <label className="form-label fw-semibold">Trạng thái</label>
+                                    <label className="form-label fw-semibold">Status</label>
                                     <select
                                         className="form-select"
                                         name="status"
                                         value={getInput.status}
                                         onChange={handleChange}
                                     >
-                                        <option value="0">Khuyến mãi (Sale)</option>
-                                        <option value="1">Hàng mới về (New)</option>
+                                        <option value="0">On Sale</option>
+                                        <option value="1">New Arrival</option>
                                     </select>
                                 </div>
 
                                 {String(getInput.status) === '0' && (
                                     <div className="col-md-6">
-                                        <label className="form-label fw-semibold">Mức giảm giá (%)</label>
+                                        <label className="form-label fw-semibold">Discount (%)</label>
                                         <input
                                             type="number"
                                             name="sale"
                                             className="form-control"
-                                            placeholder="Ví dụ: 10"
+                                            placeholder="e.g., 10"
                                             value={getInput.sale || ''}
                                             onChange={handleChange}
                                             min="0"
@@ -300,7 +301,7 @@ function UpdateProduct() {
                                 )}
 
                                 <div className={String(getInput.status) === '0' ? 'col-md-6' : 'col-md-12'}>
-                                    <label className="form-label fw-semibold">Nhà cung cấp / Cửa hàng <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Supplier / Store Name <span className="text-danger">*</span></label>
                                     <input
                                         type="text"
                                         name="companyProfile"
@@ -314,7 +315,7 @@ function UpdateProduct() {
                                 {existingImages.length > 0 && (
                                     <div className="col-12">
                                         <label className="form-label fw-semibold d-block">
-                                            Hình ảnh hiện tại (Tích vào ô để chọn xóa ảnh):
+                                            Current Images (Check the box to mark an image for removal):
                                         </label>
                                         <div className="d-flex flex-wrap gap-3">
                                             {existingImages.map((imgName, index) => {
@@ -344,7 +345,7 @@ function UpdateProduct() {
                                                                 onChange={() => handleDeleteImageCheckbox(imgName)}
                                                             />
                                                             <label htmlFor={`del-img-${index}`} className="form-check-label small text-danger">
-                                                                Xóa
+                                                                Delete
                                                             </label>
                                                         </div>
                                                     </div>
@@ -355,7 +356,7 @@ function UpdateProduct() {
                                 )}
 
                                 <div className="col-12">
-                                    <label className="form-label fw-semibold">Tải lên thêm hình ảnh mới</label>
+                                    <label className="form-label fw-semibold">Upload Additional Images</label>
                                     <input
                                         type="file"
                                         name="files"
@@ -364,11 +365,11 @@ function UpdateProduct() {
                                         accept=".png, .jpg, .jpeg, .webp, .svg"
                                         multiple
                                     />
-                                    <small className="text-muted d-block mt-1">Hỗ trợ các định dạng .png, .jpg, .jpeg, .webp</small>
+                                    <small className="text-muted d-block mt-1">Supported formats: .png, .jpg, .jpeg, .webp</small>
                                 </div>
 
                                 <div className="col-12">
-                                    <label className="form-label fw-semibold">Mô tả chi tiết sản phẩm <span className="text-danger">*</span></label>
+                                    <label className="form-label fw-semibold">Product Description <span className="text-danger">*</span></label>
                                     <textarea
                                         name="detail"
                                         rows="4"
@@ -389,14 +390,14 @@ function UpdateProduct() {
                                         className="btn btn-primary px-4"
                                         disabled={submitting}
                                     >
-                                        {submitting ? 'Đang lưu...' : 'Lưu thay đổi'}
+                                        {submitting ? 'Saving...' : 'Save Changes'}
                                     </button>
                                     <button
                                         type="button"
                                         className="btn btn-outline-secondary px-4"
                                         onClick={() => navigate('/seller')}
                                     >
-                                        Quay lại
+                                        Go Back
                                     </button>
                                 </div>
                             </form>

@@ -108,7 +108,7 @@ describe('API Resilience Layer', () => {
             });
 
             expect(order.id).toBeDefined();
-            expect(order.orderDetails[0].product.name).toBe('Cà chua chùm tươi hữu cơ');
+            expect(order.orderDetails[0].product.name).toBe('Organic Vine Tomatoes');
             expect(offlineStore.getOrderById(order.id)).not.toBeNull();
         });
     });
@@ -158,8 +158,8 @@ describe('API Resilience Layer', () => {
                 </ErrorBoundary>
             );
 
-            expect(screen.getByText(/Chế độ Ổn định Ngoại tuyến/i)).toBeInTheDocument();
-            expect(screen.getByText(/Tải lại trang/i)).toBeInTheDocument();
+            expect(screen.getByText(/Offline Resilience Mode/i)).toBeInTheDocument();
+            expect(screen.getByText(/Reload Page/i)).toBeInTheDocument();
 
             consoleSpy.mockRestore();
         });

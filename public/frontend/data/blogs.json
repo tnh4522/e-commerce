@@ -1,52 +1,52 @@
 [
   {
     "id": 1,
-    "title": "Thịt giăm bông nướng mật ong xá xíu thơm lừng đậm đà",
-    "description": "Năm nay thay vì mua ngoài tiệm đắt đỏ, hãy tự tay làm món thịt giăm bông nướng mật ong xá xíu thơm lừng đậm đà ngay tại gian bếp nhà bạn.",
-    "content": "Món thịt giăm bông nướng mật ong xá xíu là sự kết hợp tuyệt đỉnh giữa ẩm thực truyền thống phương Tây và phong vị Á Đông đậm đà.<br/><br/>Lớp vỏ mật ong rừng tự nhiên kết hợp cùng sốt xá xíu khi nướng ở nhiệt độ chuẩn sẽ tạo nên một lớp caramel vàng óng, giòn nhẹ bên ngoài nhưng bên trong từng thớ thịt vẫn giữ được độ mềm ẩm và mọng nước.<br/><br/>Hãy sử dụng mật ong nguyên chất Amber Jar và thịt đùi heo tươi sạch để món ăn đạt được hương vị thơm ngon và chuẩn vị nhất nhé!",
+    "title": "Chinese Char Siu Inspired Honey Baked Ham",
+    "description": "This year, instead of buying an expensive ready-made roast, craft your own glossy, sweet-and-savory char siu honey baked ham right at home.",
+    "content": "Char siu inspired honey baked ham brings together classic Western holiday comfort with rich, aromatic Asian glaze flavors.<br/><br/>Brushing raw wildflower honey and fragrant five-spice char siu marinade onto the roast creates a golden caramelized crust while keeping every slice tender and juicy inside.<br/><br/>Use Amber Jar pure honey and farm-fresh pork ham for the deepest, most memorable flavor at your next family dinner!",
     "image": "post-thumb-1.jpg",
     "createdAt": "2025-06-12",
     "updatedAt": "2025-06-15",
-    "author": "Bếp trưởng Gordon"
+    "author": "Chef Gordon"
   },
   {
     "id": 2,
-    "title": "Bò hầm sốt vang Osso Buco mềm tan chuẩn vị Ý bằng nồi áp suất",
-    "description": "Công thức nấu bò hầm sốt vang cà chua Osso Buco mềm tan chuẩn vị Ý chỉ với 6 nguyên liệu hữu cơ tươi ngon trong vòng 1 giờ.",
-    "content": "Osso Buco là món ăn trứ danh của vùng Lombardy, nước Ý. Từng miếng bắp bò có gân và tủy xương béo ngậy được hầm mềm nhừ cùng cà chua đỏ hữu cơ, rượu vang và các loại rau củ củ cần tây, cà rốt tươi.<br/><br/>Bí quyết để món bò hầm này thơm ngát chính là một bó thảo mộc tươi gồm hương thảo (rosemary) và cỏ xạ hương tươi được buộc gọn thả vào nồi hầm.<br/><br/>Thưởng thức cùng một ly nước ép cam tươi hoặc lát bánh mì nướng bơ tỏi giòn rụm sẽ là trải nghiệm ẩm thực ấm áp tuyệt vời cho cả gia đình.",
+    "title": "Easiest Ever Instant Pot Italian Osso Buco",
+    "description": "Melt-in-your-mouth Italian braised beef shanks in a rich organic tomato and wine sauce using just 6 fresh ingredients in one hour.",
+    "content": "Osso Buco is a beloved specialty of Lombardy, Italy. Slow-braised beef shanks simmer gently with organic red tomatoes, white wine, crisp celery, and sweet carrots until fork-tender.<br/><br/>The secret to its unforgettable aroma is tying a fresh bundle of rosemary and thyme sprigs directly into the braising pot.<br/><br/>Serve alongside crusty garlic sourdough bread and a glass of chilled fresh-pressed orange juice for a warm, comforting family meal.",
     "image": "post-thumb-2.jpg",
     "createdAt": "2025-05-28",
     "updatedAt": "2025-05-30",
-    "author": "Bếp trưởng Mario"
+    "author": "Chef Mario"
   },
   {
     "id": 3,
-    "title": "Bít tết thăn nội bò áp chảo cùng thảo mộc tươi từ nông trại",
-    "description": "Thăn bò bít tết hảo hạng kết hợp hoàn hảo cùng khay gia vị thảo mộc tươi tự nhiên và sốt chấm thủ công tinh tế.",
-    "content": "Thăn nội bò (Beef Tenderloin) là phần thịt mềm nhất, ngọt nhất của chú bò. Khi áp chảo cùng bơ tươi và vài nhánh hương thảo (rosemary) tươi thu hoạch từ vườn rau hữu cơ, hương thơm sẽ ngập tràn căn bếp.<br/><br/>Để giữ được vị ngọt tự nhiên, chỉ cần nêm một chút muối biển và tiêu đen đập dập. Thưởng thức kèm salad dưa leo baby, cà chua chùm đỏ và nước ép sinh tố mát lạnh để cân bằng dinh dưỡng.",
+    "title": "Pan-Seared Beef Tenderloin with Fresh Farm Herbs",
+    "description": "Buttery, fork-tender beef tenderloin seared with aromatic garden rosemary and paired with a colorful artisanal sauce board.",
+    "content": "Beef tenderloin is the most succulent and delicate cut of beef. When pan-seared in grass-fed butter alongside freshly harvested organic rosemary sprigs, your kitchen immediately fills with bistro-worthy aroma.<br/><br/>Season simply with flaky sea salt and freshly cracked black pepper to highlight the meat's natural sweetness, and pair with baby cucumber salad and organic vine tomatoes.",
     "image": "post-thumb-3.jpg",
     "createdAt": "2025-05-15",
     "updatedAt": "2025-05-18",
-    "author": "Bếp FoodMart"
+    "author": "FoodMart Kitchen"
   },
   {
     "id": 4,
-    "title": "Bí quyết làm khoai tây nướng vàng giòn rụm thơm lừng",
-    "description": "Bí quyết làm khoai tây nướng giòn rụm bên ngoài nhưng bên trong mềm xốp như kem bông chuẩn phong cách ẩm thực Anh Quốc.",
-    "content": "Khoai tây nướng vàng ươm là món ăn kèm kinh điển cho mọi bữa tiệc thịt nướng. Để khoai có lớp vỏ giòn tan mà ruột vẫn mềm mọng, hãy luộc sơ khoai với một chút muối, lắc nhẹ để tạo lớp tinh bột tơi xốp trên bề mặt trước khi rưới dầu ô liu và đem nướng.<br/><br/>Rắc thêm một chút muối biển và ngò tây thái nhỏ ngay khi khoai vừa ra khỏi lò để cảm nhận trọn vẹn vị bùi béo tự nhiên.",
+    "title": "The Crispiest, Easiest Golden Roasted Potatoes",
+    "description": "Master British-style roasted potatoes with ultra-crunchy golden crusts and cloud-soft, fluffy centers every single time.",
+    "content": "Golden roasted potatoes are the ultimate side dish for any dinner table. To achieve shattering crispness on the outside while keeping a pillowy interior, parboil the potatoes in salted water and gently shake them in the colander to roughen their edges before tossing in extra virgin olive oil.<br/><br/>Finish straight out of the oven with flaky sea salt and chopped fresh herbs for irresistible savory flavor.",
     "image": "post-thumb-1.jpg",
     "createdAt": "2025-04-20",
     "updatedAt": "2025-04-22",
-    "author": "Chuyên gia dinh dưỡng Sarah"
+    "author": "Sarah Jenkins, RD"
   },
   {
     "id": 5,
-    "title": "10 siêu thực phẩm hữu cơ tự nhiên tăng cường hệ miễn dịch",
-    "description": "Khám phá các loại trái cây tươi, mật ong hoa rừng và rau xanh giàu chất chống oxy hóa tự nhiên giúp nâng cao sức khỏe hàng ngày.",
-    "content": "Một chế độ ăn uống lành mạnh bắt đầu từ những nguyên liệu sạch và tự nhiên nhất. Các loại quả mọng như mâm xôi (raspberry), dưa leo, bơ tươi và mật ong tự nhiên chứa hàm lượng dồi dào các vitamin A, C, E cũng như chất béo tốt.<br/><br/>Hãy ghé thăm các quầy thực phẩm tươi sống tại FoodMart mỗi ngày để luôn có sẵn nguồn thực phẩm xanh sạch và an toàn cho gia đình bạn!",
+    "title": "10 Organic Superfoods to Naturally Boost Immunity",
+    "description": "Discover antioxidant-rich fresh berries, raw wildflower honey, and vibrant organic greens that support everyday vitality.",
+    "content": "A thriving lifestyle begins with clean, nutrient-dense whole ingredients. Fresh organic raspberries, crisp cucumbers, creamy Hass avocados, and raw honey deliver essential vitamins A, C, and E alongside healthy fats.<br/><br/>Explore FoodMart's daily fresh produce aisles to keep your kitchen stocked with certified organic essentials for the whole family!",
     "image": "post-thumb-2.jpg",
     "createdAt": "2025-04-05",
     "updatedAt": "2025-04-08",
-    "author": "Bác sĩ Emily Green"
+    "author": "Dr. Emily Green"
   }
 ]

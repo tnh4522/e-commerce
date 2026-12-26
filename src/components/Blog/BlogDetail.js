@@ -29,7 +29,7 @@ function BlogDetail() {
             return (
                 <div className="container py-5 text-center">
                     <div className="spinner-border text-primary" role="status">
-                        <span className="visually-hidden">Đang tải bài viết...</span>
+                        <span className="visually-hidden">Loading article...</span>
                     </div>
                 </div>
             );
@@ -44,15 +44,15 @@ function BlogDetail() {
                     <section className="py-5">
                         <div className="container">
                             <nav className="breadcrumb fs-6 mb-4">
-                                <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                                <Link className="breadcrumb-item nav-link" to="/blog">Bài viết</Link>
-                                <span className="breadcrumb-item active" aria-current="page">Chi tiết</span>
+                                <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                                <Link className="breadcrumb-item nav-link" to="/blog">Blog</Link>
+                                <span className="breadcrumb-item active" aria-current="page">Article</span>
                             </nav>
                             <div className="mt-3">
                                 <div className="post-meta d-flex align-items-center text-muted mb-2">
-                                    <span className="post-category">Ngày đăng: {getData.createdAt}</span>
-                                    {getData.updatedAt && <span className="meta-date ms-2"> / Cập nhật: {getData.updatedAt}</span>}
-                                    {getData.author && <span className="post-author ms-3 fw-semibold">Tác giả: {getData.author}</span>}
+                                    <span className="post-category">Published: {getData.createdAt}</span>
+                                    {getData.updatedAt && <span className="meta-date ms-2"> / Updated: {getData.updatedAt}</span>}
+                                    {getData.author && <span className="post-author ms-3 fw-semibold">Author: {getData.author}</span>}
                                 </div>
                                 <h1 className="page-title display-5 fw-bold">{getData.title}</h1>
                             </div>
@@ -102,8 +102,8 @@ function BlogDetail() {
 
         return (
             <div className="container py-5 text-center">
-                <h3>Không tìm thấy bài viết</h3>
-                <Link to="/blog" className="btn btn-primary mt-3">Quay lại danh sách bài viết</Link>
+                <h3>Article Not Found</h3>
+                <Link to="/blog" className="btn btn-primary mt-3">Back to Blog</Link>
             </div>
         );
     }

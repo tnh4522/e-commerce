@@ -25,8 +25,8 @@ function Home() {
                                     </div>
                                     <div className="col-md-10">
                                         <div className="card-body p-0">
-                                            <h5>Giao hàng miễn phí</h5>
-                                            <p className="card-text">Miễn phí giao hàng cho đơn từ 200.000đ trong nội thành.</p>
+                                            <h5>Free Delivery</h5>
+                                            <p className="card-text">Complimentary local delivery on all orders over $50.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -40,8 +40,8 @@ function Home() {
                                     </div>
                                     <div className="col-md-10">
                                         <div className="card-body p-0">
-                                            <h5>Thanh toán an toàn 100%</h5>
-                                            <p className="card-text">Hỗ trợ đa dạng phương thức thanh toán bảo mật tuyệt đối.</p>
+                                            <h5>100% Secure Payment</h5>
+                                            <p className="card-text">Protected checkout supporting multiple trusted payment methods.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -55,8 +55,8 @@ function Home() {
                                     </div>
                                     <div className="col-md-10">
                                         <div className="card-body p-0">
-                                            <h5>Cam kết chất lượng</h5>
-                                            <p className="card-text">Thực phẩm tươi sạch hữu cơ đạt chứng nhận tiêu chuẩn an toàn.</p>
+                                            <h5>Quality Guarantee</h5>
+                                            <p className="card-text">Certified organic produce carefully inspected for freshness.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -70,8 +70,8 @@ function Home() {
                                     </div>
                                     <div className="col-md-10">
                                         <div className="card-body p-0">
-                                            <h5>Tiết kiệm tối đa</h5>
-                                            <p className="card-text">Giá cả cạnh tranh cùng nhiều chương trình tích điểm đổi quà.</p>
+                                            <h5>Guaranteed Savings</h5>
+                                            <p className="card-text">Fair everyday pricing plus loyalty rewards on every basket.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -85,8 +85,8 @@ function Home() {
                                     </div>
                                     <div className="col-md-10">
                                         <div className="card-body p-0">
-                                            <h5>Ưu đãi mỗi ngày</h5>
-                                            <p className="card-text">Cập nhật khuyến mãi và giảm giá sốc hàng ngày cho bạn.</p>
+                                            <h5>Daily Offers</h5>
+                                            <p className="card-text">Fresh seasonal specials and flash deals updated every day.</p>
                                         </div>
                                     </div>
                                 </div>

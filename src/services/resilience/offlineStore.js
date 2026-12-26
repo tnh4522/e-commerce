@@ -14,7 +14,7 @@ import {
     INITIAL_BLOGS,
     INITIAL_ORDERS
 } from './seedData';
-import { getProductName, getCategoryName } from '../../components/utils/productUtils';
+import { getCategoryName } from '../../components/utils/productUtils';
 
 const STORAGE_KEYS = {
     PRODUCTS: 'foodmart_offline_products',
@@ -22,8 +22,11 @@ const STORAGE_KEYS = {
     BRANDS: 'foodmart_offline_brands',
     BLOGS: 'foodmart_offline_blogs',
     USERS: 'foodmart_offline_users',
-    ORDERS: 'foodmart_offline_orders'
+    ORDERS: 'foodmart_offline_orders',
+    VERSION: 'foodmart_offline_version'
 };
+
+const STORE_VERSION = '2.0-en';
 
 class OfflineStore {
     constructor() {
@@ -67,43 +70,35 @@ class OfflineStore {
     }
 
     /**
-     * Initialize all datasets
+     * Initialize all datasets and reset outdated localStorage schemas cleanly
      */
     initialize() {
+        let savedVersion = null;
+        try {
+            savedVersion = localStorage.getItem(STORAGE_KEYS.VERSION);
+        } catch (e) {}
+
+        if (savedVersion !== STORE_VERSION) {
+            this.resetToDefaults();
+            return;
+        }
+
         let cats = this._load(STORAGE_KEYS.CATEGORIES, INITIAL_CATEGORIES);
         if (Array.isArray(cats)) {
-            let migratedCats = false;
+            let normalized = false;
             cats = cats.map(c => {
-                const viName = getCategoryName(c.category);
-                if (viName !== c.category) migratedCats = true;
-                return { ...c, category: viName };
+                const normalizedName = getCategoryName(c.category);
+                if (normalizedName !== c.category) normalized = true;
+                return { ...c, category: normalizedName };
             });
-            if (migratedCats || cats.length === 0) {
+            if (normalized || cats.length === 0) {
                 cats = this._save(STORAGE_KEYS.CATEGORIES, cats.length > 0 ? cats : INITIAL_CATEGORIES);
             }
         }
         this.cache[STORAGE_KEYS.CATEGORIES] = cats;
-
         this.cache[STORAGE_KEYS.BRANDS] = this._load(STORAGE_KEYS.BRANDS, INITIAL_BRANDS);
         this.cache[STORAGE_KEYS.USERS] = this._load(STORAGE_KEYS.USERS, INITIAL_USERS);
-
-        let prods = this._load(STORAGE_KEYS.PRODUCTS, INITIAL_PRODUCTS);
-        if (Array.isArray(prods)) {
-            let migratedProds = false;
-            prods = prods.map(p => {
-                const viName = getProductName(p);
-                if (viName !== p.name) migratedProds = true;
-                return {
-                    ...p,
-                    name: viName
-                };
-            });
-            if (migratedProds || prods.length === 0) {
-                prods = this._save(STORAGE_KEYS.PRODUCTS, prods.length > 0 ? prods : INITIAL_PRODUCTS);
-            }
-        }
-        this.cache[STORAGE_KEYS.PRODUCTS] = prods;
-
+        this.cache[STORAGE_KEYS.PRODUCTS] = this._load(STORAGE_KEYS.PRODUCTS, INITIAL_PRODUCTS);
         this.cache[STORAGE_KEYS.BLOGS] = this._load(STORAGE_KEYS.BLOGS, INITIAL_BLOGS);
         this.cache[STORAGE_KEYS.ORDERS] = this._load(STORAGE_KEYS.ORDERS, INITIAL_ORDERS);
     }
@@ -305,9 +300,9 @@ class OfflineStore {
             orderCode: orderData.orderCode || nextId,
             total: Number(orderData.total) || 0,
             date: orderData.date || new Date().toISOString(),
-            updatedAt: new Date().toLocaleDateString(),
+            updatedAt: new Date().toLocaleDateString('en-US'),
             status: orderData.status || 'Processing (Offline Mode)',
-            paymentMethod: orderData.paymentMethod || 'Direct bank transfer',
+            paymentMethod: orderData.paymentMethod || 'Direct Bank Transfer',
             orderDetails: enrichedDetails
         };
 
@@ -319,7 +314,7 @@ class OfflineStore {
     updateOrderStatus(id, status) {
         const orders = this.getOrders().map(o => {
             if (String(o.id) === String(id) || String(o.orderCode) === String(id)) {
-                return { ...o, status, updatedAt: new Date().toLocaleDateString() };
+                return { ...o, status, updatedAt: new Date().toLocaleDateString('en-US') };
             }
             return o;
         });
@@ -349,6 +344,9 @@ class OfflineStore {
         this._save(STORAGE_KEYS.PRODUCTS, INITIAL_PRODUCTS);
         this._save(STORAGE_KEYS.BLOGS, INITIAL_BLOGS);
         this._save(STORAGE_KEYS.ORDERS, INITIAL_ORDERS);
+        try {
+            localStorage.setItem(STORAGE_KEYS.VERSION, STORE_VERSION);
+        } catch (e) {}
         return true;
     }
 }

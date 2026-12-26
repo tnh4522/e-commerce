@@ -45,13 +45,12 @@ export function extractFilenames(inputString) {
 }
 
 export function formatCurrency(value) {
-    const num = sanitizePrice(value);
-    const vndPrice = num > 0 && num < 1000 ? Math.round(num * 10000) : num;
-    return new Intl.NumberFormat('vi-VN', {
+    return new Intl.NumberFormat('en-US', {
         style: 'currency',
-        currency: 'VND',
-        maximumFractionDigits: 0,
-    }).format(vndPrice);
+        currency: 'USD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    }).format(sanitizePrice(value));
 }
 
 export function getStoredCart() {

@@ -25,11 +25,11 @@ function Login() {
         let errorSubmit = {};
         let flag = true;
         if (getInput.email === '') {
-            errorSubmit.email = 'Vui lòng nhập địa chỉ email!';
+            errorSubmit.email = 'Please enter your email address!';
             flag = false;
         }
         if (getInput.password === '') {
-            errorSubmit.password = 'Vui lòng nhập mật khẩu!';
+            errorSubmit.password = 'Please enter your password!';
             flag = false;
         }
         if (flag === false) {
@@ -42,7 +42,7 @@ function Login() {
                     navigate('/');
                 })
                 .catch(err => {
-                    errorSubmit.email = 'Email hoặc mật khẩu không chính xác!';
+                    errorSubmit.email = 'Invalid email or password!';
                     setError(errorSubmit);
                 })
         }
@@ -52,11 +52,11 @@ function Login() {
             <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
                 <div className="container-fluid">
                     <div className="d-flex justify-content-between">
-                        <h1 className="page-title pb-2">Đăng nhập</h1>
+                        <h1 className="page-title pb-2">Sign In</h1>
                         <nav className="breadcrumb fs-6">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/shop">Trang</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Đăng nhập</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/shop">Shop</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Sign In</span>
                         </nav>
                     </div>
                 </div>
@@ -65,26 +65,26 @@ function Login() {
                 <div className="container-sm">
                     <div className="row justify-content-center">
                         <div className="col-lg-4 p-5 border shadow-sm rounded-3 bg-white">
-                            <h5 className="text-uppercase mb-4 fw-bold">Đăng nhập tài khoản</h5>
+                            <h5 className="text-uppercase mb-4 fw-bold">Sign In to Your Account</h5>
                             <form id="form" className="form-group flex-wrap" onSubmit={handleSubmit} method="post">
                                 <div className="col-12 pb-3">
-                                    <label className="form-label">Địa chỉ email *</label>
-                                    <input className="form-control" type="email" placeholder="Nhập địa chỉ email của bạn" name="email" value={getInput.email} onChange={handleInput} required autoComplete="email" autoFocus />
+                                    <label className="form-label">Email Address *</label>
+                                    <input className="form-control" type="email" placeholder="Enter your email address" name="email" value={getInput.email} onChange={handleInput} required autoComplete="email" autoFocus />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label">Mật khẩu *</label>
-                                    <input className="form-control" type="password" placeholder="Nhập mật khẩu" name="password" value={getInput.password} onChange={handleInput} required />
+                                    <label className="form-label">Password *</label>
+                                    <input className="form-control" type="password" placeholder="Enter your password" name="password" value={getInput.password} onChange={handleInput} required />
                                 </div>
                                 <FormError error={getError} />
                                 <div className="col-12 pb-3">
                                     <label className="form-check-label">
                                         <input type="checkbox" className="form-check-input me-2" />
-                                        <span>Ghi nhớ đăng nhập</span>
+                                        <span>Remember me</span>
                                     </label>
                                 </div>
                                 <div className="col-12">
-                                    <button type="submit" name="submit" className="btn btn-primary text-uppercase w-100 py-2">Đăng nhập</button>
-                                    <p className="mt-3 mb-0 text-center">Bạn chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link></p>
+                                    <button type="submit" name="submit" className="btn btn-primary text-uppercase w-100 py-2">Sign In</button>
+                                    <p className="mt-3 mb-0 text-center">Don't have an account? <Link to="/register">Register now</Link></p>
                                 </div>
                             </form>
                         </div>

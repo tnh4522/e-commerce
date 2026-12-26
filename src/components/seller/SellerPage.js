@@ -36,7 +36,7 @@ function SellerPage() {
 
     function fetchCategory(category_id) {
         const category = categories.find(c => c.id === category_id);
-        return category ? getCategoryName(category.category) : 'Nông sản';
+        return category ? getCategoryName(category.category) : 'Organic Produce';
     }
 
     function fetchBrand(brand_id) {
@@ -60,7 +60,7 @@ function SellerPage() {
     }
 
     function deleteProduct(id) {
-        if (!window.confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?')) {
+        if (!window.confirm('Are you sure you want to delete this product?')) {
             return;
         }
 
@@ -68,14 +68,14 @@ function SellerPage() {
             .then(response => {
                 if (response.status === 200 || response.data?.success) {
                     setData(prev => prev.filter(item => String(item.id) !== String(id)));
-                    alert('Đã xóa sản phẩm thành công!');
+                    alert('Product deleted successfully!');
                 }
             })
             .catch(error => {
                 console.error('Delete error:', error);
                 // Optimistic fallback in resilience mode
                 setData(prev => prev.filter(item => String(item.id) !== String(id)));
-                alert('Đã xóa sản phẩm thành công!');
+                alert('Product deleted successfully!');
             });
     }
 
@@ -85,7 +85,7 @@ function SellerPage() {
                 <tr>
                     <td colSpan="10" className="text-center py-4 text-muted">
                         <div className="spinner-border text-primary spinner-border-sm me-2" role="status"></div>
-                        Đang tải danh sách sản phẩm...
+                        Loading products...
                     </td>
                 </tr>
             );
@@ -96,7 +96,7 @@ function SellerPage() {
                 <tr>
                     <td colSpan="10" className="text-center py-5 text-muted">
                         <i className="fa-solid fa-box-open fa-2x mb-2 d-block"></i>
-                        Chưa có sản phẩm nào được đăng bán.
+                        No products listed yet.
                     </td>
                 </tr>
             );
@@ -113,7 +113,7 @@ function SellerPage() {
                     <td>
                         <img
                             src={imgSrc}
-                            alt={value.name || 'Sản phẩm'}
+                            alt={value.name || 'Product'}
                             width="70"
                             height="70"
                             className="rounded object-fit-cover border"
@@ -129,12 +129,12 @@ function SellerPage() {
                     </td>
                     <td>
                         <span className={`badge ${isSale ? 'bg-danger' : 'bg-success'}`}>
-                            {isSale ? 'Khuyến mãi' : 'Mới'}
+                            {isSale ? 'Sale' : 'New'}
                         </span>
                     </td>
                     <td>
                         <Link to={'/seller/update/' + value.id} className="btn btn-sm btn-outline-primary">
-                            <i className="fa fa-pen me-1"></i> Sửa
+                            <i className="fa fa-pen me-1"></i> Edit
                         </Link>
                     </td>
                     <td>
@@ -143,7 +143,7 @@ function SellerPage() {
                             className="btn btn-sm btn-outline-danger"
                             onClick={() => deleteProduct(value.id)}
                         >
-                            <i className="fa fa-trash me-1"></i> Xóa
+                            <i className="fa fa-trash me-1"></i> Delete
                         </button>
                     </td>
                 </tr>
@@ -157,16 +157,16 @@ function SellerPage() {
                 <div className="container-fluid px-4">
                     <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
                         <div>
-                            <h1 className="page-title pb-1 mb-0">Kênh Người Bán</h1>
-                            <p className="text-muted small mb-0">Quản lý và cập nhật danh mục sản phẩm của cửa hàng</p>
+                            <h1 className="page-title pb-1 mb-0">Seller Center</h1>
+                            <p className="text-muted small mb-0">Manage and update your store's product inventory</p>
                         </div>
                         <div className="d-flex align-items-center gap-3">
                             <Link to="/seller/add-product" className="btn btn-primary">
-                                <i className="fa fa-plus me-1"></i> Thêm sản phẩm mới
+                                <i className="fa fa-plus me-1"></i> Add New Product
                             </Link>
                             <nav className="breadcrumb fs-6 mb-0">
-                                <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                                <span className="breadcrumb-item active" aria-current="page">Kênh người bán</span>
+                                <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                                <span className="breadcrumb-item active" aria-current="page">Seller Center</span>
                             </nav>
                         </div>
                     </div>
@@ -178,26 +178,26 @@ function SellerPage() {
                     <div className="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
                         <h5 className="mb-0 fw-bold text-dark">
                             <i className="fa-solid fa-list me-2 text-primary"></i>
-                            Danh Sách Sản Phẩm Đang Bán ({getData.length})
+                            Active Product Listings ({getData.length})
                         </h5>
                         <Link to="/seller/manage-order" className="btn btn-sm btn-outline-secondary">
-                            <i className="fa fa-receipt me-1"></i> Quản lý đơn hàng
+                            <i className="fa fa-receipt me-1"></i> Manage Orders
                         </Link>
                     </div>
                     <div className="table-responsive">
                         <table className="table table-hover align-middle mb-0">
                             <thead className="table-light">
                                 <tr>
-                                    <th scope="col">Mã SP</th>
-                                    <th scope="col">Hình ảnh</th>
-                                    <th scope="col">Tên sản phẩm</th>
-                                    <th scope="col">Danh mục</th>
-                                    <th scope="col">Thương hiệu</th>
-                                    <th scope="col">Cửa hàng / NCC</th>
-                                    <th scope="col">Đơn giá</th>
-                                    <th scope="col">Trạng thái</th>
-                                    <th scope="col">Chỉnh sửa</th>
-                                    <th scope="col">Xóa</th>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Image</th>
+                                    <th scope="col">Product Name</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Brand</th>
+                                    <th scope="col">Supplier / Store</th>
+                                    <th scope="col">Unit Price</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Edit</th>
+                                    <th scope="col">Delete</th>
                                 </tr>
                             </thead>
                             <tbody>

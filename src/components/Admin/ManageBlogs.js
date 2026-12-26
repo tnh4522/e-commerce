@@ -29,7 +29,7 @@ function ManageBlogs() {
     }, []);
 
     function renderAuthor(idAuth) {
-        let Author = 'Ban biên tập';
+        let Author = 'Editorial Team';
         if (Array.isArray(users)) {
             users.forEach((value) => {
                 if (value.id === idAuth) {
@@ -49,8 +49,8 @@ function ManageBlogs() {
                     <td className="fw-semibold">{value.title}</td>
                     <td>{value.description}</td>
                     <td>{value.author || renderAuthor(value.idAuth)}</td>
-                    <td><Link to={'/admin/update-blog/' + value.id}><button type="button" className="btn btn-primary btn-sm">Cập nhật</button></Link></td>
-                    <td><button id={value.id} type="button" className="btn btn-danger btn-sm" onClick={deleteBlog}>Xóa</button></td>
+                    <td><Link to={'/admin/update-blog/' + value.id}><button type="button" className="btn btn-primary btn-sm">Update</button></Link></td>
+                    <td><button id={value.id} type="button" className="btn btn-danger btn-sm" onClick={deleteBlog}>Delete</button></td>
                 </tr>
             )
         })
@@ -58,7 +58,7 @@ function ManageBlogs() {
 
     function deleteBlog(e) {
         const id = e.target.id;
-        if (window.confirm('Bạn có chắc chắn muốn xóa bài viết này không?')) {
+        if (window.confirm('Are you sure you want to delete this blog post?')) {
             API.delete(`blog/${id}`)
                 .then(function (response) {
                     setBlogs(prev => prev.filter(b => String(b.id) !== String(id)));
@@ -74,30 +74,30 @@ function ManageBlogs() {
             <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
                 <div className="container-fluid">
                     <div className="d-flex justify-content-between">
-                        <h1 className="page-title pb-2">Quản lý bài viết</h1>
+                        <h1 className="page-title pb-2">Manage Blog Posts</h1>
                         <nav className="breadcrumb fs-6">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/admin">Quản trị</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Bài viết</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/admin">Admin</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Blog Posts</span>
                         </nav>
                     </div>
                 </div>
             </section>
             <div className="container-fluid">
                 <div className="d-flex justify-content-end mb-3">
-                    <Link to="/admin/add-blog" className="btn btn-success">+ Thêm bài viết mới</Link>
+                    <Link to="/admin/add-blog" className="btn btn-success">+ Add New Post</Link>
                 </div>
                 <div className="table-responsive">
                     <table className="table table-hover align-middle">
                         <thead className="table-light">
                             <tr>
-                                <th scope="col">Mã ID</th>
-                                <th scope='col'>Hình ảnh</th>
-                                <th scope="col">Tiêu đề</th>
-                                <th scope="col">Tóm tắt nội dung</th>
-                                <th scope='col'>Tác giả</th>
-                                <th scope="col">Cập nhật</th>
-                                <th scope="col">Xóa</th>
+                                <th scope="col">ID</th>
+                                <th scope='col'>Image</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Summary</th>
+                                <th scope='col'>Author</th>
+                                <th scope="col">Update</th>
+                                <th scope="col">Delete</th>
                             </tr>
                         </thead>
                         <tbody className="table-group-divider">

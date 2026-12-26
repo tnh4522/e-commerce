@@ -9,12 +9,12 @@ function Category() {
                 <div className="row">
                     <div className="col-md-12">
                         <div className="section-header d-flex flex-wrap justify-content-between mb-5">
-                            <h2 className="section-title">Danh mục sản phẩm</h2>
+                            <h2 className="section-title">Category</h2>
                             <div className="d-flex align-items-center">
-                                <Link to="/shop" className="btn-link text-decoration-none">Xem tất cả danh mục →</Link>
+                                <Link to="/shop" className="btn-link text-decoration-none">View All Categories →</Link>
                                 <div className="swiper-buttons">
-                                    <button className="swiper-prev category-carousel-prev btn btn-yellow" aria-label="Danh mục trước">❮</button>
-                                    <button className="swiper-next category-carousel-next btn btn-yellow" aria-label="Danh mục tiếp">❯</button>
+                                    <button className="swiper-prev category-carousel-prev btn btn-yellow" aria-label="Previous category">❮</button>
+                                    <button className="swiper-next category-carousel-next btn btn-yellow" aria-label="Next category">❯</button>
                                 </div>
                             </div>
                         </div>
@@ -37,44 +37,44 @@ function Category() {
                                 >
                                     <SwiperSlide>
                                         <Link to="/shop-category/1" className="nav-link category-item swiper-slide">
-                                            <img src={require('../../images/icon-vegetables-broccoli.png')} alt="Rau củ hữu cơ" />
-                                            <h3 className="category-title">Rau củ hữu cơ</h3>
+                                            <img src={require('../../images/icon-vegetables-broccoli.png')} alt="Organic Vegetables" />
+                                            <h3 className="category-title">Organic Vegetables</h3>
                                         </Link>
                                     </SwiperSlide>
                                     <SwiperSlide>
                                         <Link to="/shop-category/2" className="nav-link category-item swiper-slide">
-                                            <img src={require('../../images/icon-bread-baguette.png')} alt="Bánh mì tươi" />
-                                            <h3 className="category-title">Bánh mì tươi</h3>
+                                            <img src={require('../../images/icon-bread-baguette.png')} alt="Fresh Bakery" />
+                                            <h3 className="category-title">Fresh Bakery</h3>
                                         </Link>
                                     </SwiperSlide>
                                     <SwiperSlide>
                                         <Link to="/shop-category/3" className="nav-link category-item swiper-slide">
-                                            <img src={require('../../images/icon-soft-drinks-bottle.png')} alt="Nước ép trái cây" />
-                                            <h3 className="category-title">Nước ép trái cây</h3>
+                                            <img src={require('../../images/icon-soft-drinks-bottle.png')} alt="Fruit Juices" />
+                                            <h3 className="category-title">Fruit Juices</h3>
                                         </Link>
                                     </SwiperSlide>
                                     <SwiperSlide>
                                         <Link to="/shop-category/4" className="nav-link category-item swiper-slide">
-                                            <img src={require('../../images/icon-wine-glass-bottle.png')} alt="Đồ uống & Sữa" />
-                                            <h3 className="category-title">Đồ uống &amp; Sữa</h3>
+                                            <img src={require('../../images/icon-wine-glass-bottle.png')} alt="Beverages & Dairy" />
+                                            <h3 className="category-title">Beverages &amp; Dairy</h3>
                                         </Link>
                                     </SwiperSlide>
                                     <SwiperSlide>
                                         <Link to="/shop-category/5" className="nav-link category-item swiper-slide">
-                                            <img src={require('../../images/icon-animal-products-drumsticks.png')} alt="Thịt & Hải sản" />
-                                            <h3 className="category-title">Thịt &amp; Hải sản</h3>
+                                            <img src={require('../../images/icon-animal-products-drumsticks.png')} alt="Meat & Seafood" />
+                                            <h3 className="category-title">Meat &amp; Seafood</h3>
                                         </Link>
                                     </SwiperSlide>
                                     <SwiperSlide>
                                         <Link to="/shop-category/6" className="nav-link category-item swiper-slide">
-                                            <img src={require('../../images/cupcake.png')} alt="Đồ ngọt & Mật ong" />
-                                            <h3 className="category-title">Đồ ngọt &amp; Mật ong</h3>
+                                            <img src={require('../../images/cupcake.png')} alt="Sweets & Honey" />
+                                            <h3 className="category-title">Sweets &amp; Honey</h3>
                                         </Link>
                                     </SwiperSlide>
                                     <SwiperSlide>
                                         <Link to="/shop-category/7" className="nav-link category-item swiper-slide">
-                                            <img src={require('../../images/basket.png')} alt="Trái cây tươi" />
-                                            <h3 className="category-title">Trái cây tươi</h3>
+                                            <img src={require('../../images/basket.png')} alt="Fresh Fruits" />
+                                            <h3 className="category-title">Fresh Fruits</h3>
                                         </Link>
                                     </SwiperSlide>
                                 </Swiper>

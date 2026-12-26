@@ -65,19 +65,19 @@ function UpdateUser() {
         let flag = true;
         if (getInput.name === '') {
             flag = false;
-            errorSubmit.name = 'Vui lòng nhập họ và tên!';
+            errorSubmit.name = 'Please enter full name!';
         }
         if (getInput.phone === '') {
             flag = false;
-            errorSubmit.phone = 'Vui lòng nhập số điện thoại!';
+            errorSubmit.phone = 'Please enter phone number!';
         }
         if (getInput.address === '') {
             flag = false;
-            errorSubmit.address = 'Vui lòng nhập địa chỉ!';
+            errorSubmit.address = 'Please enter address!';
         }
         if (getInput.country === '') {
             flag = false;
-            errorSubmit.country = 'Vui lòng nhập quốc gia!';
+            errorSubmit.country = 'Please enter country!';
         }
         if (flag === false) {
             setError(errorSubmit);
@@ -96,12 +96,12 @@ function UpdateUser() {
 
             API.post('user/update/' + id, data_json)
                 .then(function (response) {
-                    alert('Cập nhật thông tin người dùng thành công!');
+                    alert('User information updated successfully!');
                     navigate('/admin');
                 })
                 .catch(function (error) {
                     console.log(error);
-                    setError({ form: 'Cập nhật thất bại. Vui lòng thử lại!' });
+                    setError({ form: 'Update failed. Please try again!' });
                 });
         }
     };
@@ -128,11 +128,11 @@ function UpdateUser() {
             <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
                 <div className="container-fluid">
                     <div className="d-flex justify-content-between">
-                        <h1 className="page-title pb-2">Cập nhật người dùng</h1>
+                        <h1 className="page-title pb-2">Update User</h1>
                         <nav className="breadcrumb fs-6">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/admin">Quản trị</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Người dùng</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/admin">Admin</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Users</span>
                         </nav>
                     </div>
                 </div>
@@ -141,38 +141,38 @@ function UpdateUser() {
                 <div className="container-sm">
                     <div className="row justify-content-center">
                         <div className="col-sm-8 p-5 border shadow-sm rounded-3 bg-white">
-                            <h5 className="text-uppercase mb-4 fw-bold">Thông tin tài khoản</h5>
+                            <h5 className="text-uppercase mb-4 fw-bold">Account Information</h5>
                             <form id="form" className="form-group flex-wrap" method='post' onSubmit={handleSubmit} encType='multipart/form-data'>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label fw-semibold">Họ và tên *</label>
+                                    <label className="form-label fw-semibold">Full Name *</label>
                                     <input type="text" name="name" value={getInput.name} className="form-control" onChange={handleInput} autoFocus />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label fw-semibold">Địa chỉ Email</label>
+                                    <label className="form-label fw-semibold">Email Address</label>
                                     <input type="email" name="email" value={getInput.email} className="form-control" onChange={handleInput} readOnly />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label fw-semibold">Mật khẩu mới</label>
-                                    <input type="password" name="password" className="form-control" onChange={handleInput} placeholder="Nhập mật khẩu mới (để trống nếu không đổi)" />
+                                    <label className="form-label fw-semibold">New Password</label>
+                                    <input type="password" name="password" className="form-control" onChange={handleInput} placeholder="Enter a new password (leave blank to keep current)" />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label fw-semibold">Số điện thoại *</label>
+                                    <label className="form-label fw-semibold">Phone Number *</label>
                                     <input type="text" name="phone" className="form-control" onChange={handleInput} value={getInput.phone} />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label fw-semibold">Địa chỉ *</label>
+                                    <label className="form-label fw-semibold">Address *</label>
                                     <input type="text" name="address" className="form-control" onChange={handleInput} value={getInput.address} />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label fw-semibold">Quốc gia *</label>
+                                    <label className="form-label fw-semibold">Country *</label>
                                     <input type="text" name="country" className="form-control" onChange={handleInput} value={getInput.country} />
                                 </div>
                                 <div className="col-12 pb-3">
-                                    <label className="form-label fw-semibold">Ảnh đại diện</label>
+                                    <label className="form-label fw-semibold">Profile Avatar</label>
                                     <input type="file" name="avatar" accept=".png, .jpg, .jpeg" className="form-control" onChange={handleInputFile} ref={inputFileRef} />
                                 </div>
                                 <div className="col-12 mt-3">
-                                    <button type="submit" name="submit" className="btn btn-primary text-uppercase w-100 py-2">Lưu cập nhật</button>
+                                    <button type="submit" name="submit" className="btn btn-primary text-uppercase w-100 py-2">Save Changes</button>
                                 </div>
                             </form>
                             <FormError error={getError} />
@@ -184,7 +184,7 @@ function UpdateUser() {
                                     <h5 className="card-title mb-1 fw-bold">{getInput.name}</h5>
                                     <div className="text-muted mb-3">{getInput.email}</div>
                                     <div>
-                                        <button type="button" className="btn btn-primary btn-sm px-3" onClick={handlePhotoChangeClick}>Đổi ảnh đại diện</button>
+                                        <button type="button" className="btn btn-primary btn-sm px-3" onClick={handlePhotoChangeClick}>Change Avatar</button>
                                     </div>
                                 </div>
                             </div>

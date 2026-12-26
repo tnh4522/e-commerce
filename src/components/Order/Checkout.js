@@ -29,9 +29,9 @@ function CheckOut() {
         address: user ? user.address : '',
         phone: user ? user.phone : '',
         email: user ? user.email : '',
-        description: user ? 'VNQR'.concat(user.phone) : ''
+        description: user ? 'ORD-'.concat(user.phone) : ''
     });
-    const priceTotalAll = calculateCartTotal(orderItems) || parseInt(localStorage.getItem('priceTotalAll'), 10) || 0;
+    const priceTotalAll = calculateCartTotal(orderItems) || parseFloat(localStorage.getItem('priceTotalAll')) || 0;
 
     useEffect(() => {
         const cartData = Object.keys(cart).reduce((data, key) => {
@@ -57,9 +57,9 @@ function CheckOut() {
     if (!cart || Object.keys(cart).length === 0) {
         return (
             <div className="container-fluid py-5 text-center">
-                <h3>Giỏ hàng của bạn đang trống</h3>
-                <p>Vui lòng thêm sản phẩm vào giỏ trước khi thanh toán.</p>
-                <Link to="/shop" className="btn btn-primary">Đến cửa hàng</Link>
+                <h3>Your cart is empty</h3>
+                <p>Please add some products to your cart before proceeding to checkout.</p>
+                <Link to="/shop" className="btn btn-primary">Go to Shop</Link>
             </div>
         );
     }
@@ -68,7 +68,7 @@ function CheckOut() {
         const newData = { ...data }
         newData[e.target.name] = e.target.value;
         if (e.target.name === 'phone') {
-            newData.description = 'VNQR'.concat(e.target.value || '');
+            newData.description = 'ORD-'.concat(e.target.value || '');
         }
         setData(newData);
         setFormErrors((errors) => ({ ...errors, [e.target.name]: '' }));
@@ -76,11 +76,11 @@ function CheckOut() {
 
     function validateForm() {
         const errors = {};
-        if (!data.name.trim()) errors.name = 'Vui lòng nhập họ và tên.';
-        if (!data.address.trim()) errors.address = 'Vui lòng nhập địa chỉ nhận hàng.';
-        if (!/^[0-9+\-\s()]{8,15}$/.test(data.phone.trim())) errors.phone = 'Vui lòng nhập số điện thoại hợp lệ.';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) errors.email = 'Vui lòng nhập địa chỉ email hợp lệ.';
-        if (priceTotalAll <= 0) errors.cart = 'Tổng tiền đơn hàng không hợp lệ. Vui lòng kiểm tra lại giỏ hàng.';
+        if (!data.name.trim()) errors.name = 'Please enter your full name.';
+        if (!data.address.trim()) errors.address = 'Please enter your shipping address.';
+        if (!/^[0-9+\-\s()]{8,20}$/.test(data.phone.trim())) errors.phone = 'Please enter a valid phone number.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) errors.email = 'Please enter a valid email address.';
+        if (priceTotalAll <= 0) errors.cart = 'Invalid order total. Please review your shopping cart.';
         setFormErrors(errors);
         return Object.keys(errors).length === 0;
     }
@@ -97,7 +97,8 @@ function CheckOut() {
                 'Content-Type': 'application/json'
             }
         }
-        const amount = parseInt(priceTotalAll, 10);
+        const amount = Math.max(1, Math.round(priceTotalAll));
+        const orderTotal = Number(priceTotalAll.toFixed(2));
         const cancelUrl = 'http://localhost:3000/cart'
         const description = data.description;
         const orderCode = parseInt(data.idOrder);
@@ -130,10 +131,10 @@ function CheckOut() {
             'phone': phone,
             'address': address,
             'description': description,
-            'total': amount,
+            'total': orderTotal,
             'date': new Date().toISOString(),
-            'status': 'Đang giao hàng',
-            'paymentMethod': 'VNPay QR',
+            'status': 'In Transit',
+            'paymentMethod': 'Online Payment (QR)',
             'orderDetails': Object.keys(cart).map((key) => {
                 return {
                     'productId': parseInt(cart[key].id, 10),
@@ -148,7 +149,7 @@ function CheckOut() {
                 localStorage.setItem('orderData', JSON.stringify(orderData));
                 navigater('/payment');
             }).catch(err => {
-                setSubmitError('Thanh toán không thành công. Vui lòng kiểm tra lại thông tin và thử lại.');
+                setSubmitError('Payment processing failed. Please check your billing details and try again.');
             }).finally(() => {
                 setSubmitting(false);
             });
@@ -157,19 +158,19 @@ function CheckOut() {
             .catch(() => {});
     };
     
-    let date = dayjs().format('DD/MM/YYYY');
-    let estimate_date = dayjs().add(3, 'day').format('DD/MM/YYYY');
+    let date = dayjs().format('MM/DD/YYYY');
+    let estimate_date = dayjs().add(3, 'day').format('MM/DD/YYYY');
 
     return (
         <div>
             <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
                 <div className="container-fluid">
                     <div className="d-flex justify-content-between">
-                        <h1 className="page-title pb-2">Thanh toán</h1>
+                        <h1 className="page-title pb-2">Checkout</h1>
                         <nav className="breadcrumb fs-6">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/shop">Trang</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Thanh toán</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/shop">Shop</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Checkout</span>
                         </nav>
                     </div>
                 </div>
@@ -179,25 +180,25 @@ function CheckOut() {
                     <form className="form-group was-validated" method="post" ref={form} onSubmit={handleSubmit} noValidate>
                         <div className="row d-flex flex-wrap">
                             <div className="col-lg-6">
-                                <h4 className="text-dark pb-4">Thông tin đặt hàng</h4>
+                                <h4 className="text-dark pb-4">Billing Details</h4>
                                 <div className="billing-details">
                                     <input type="hidden" name="idOrder" value={data.idOrder} />
                                     {user ? '' : <input type="hidden" name="userId" value={user ? user.id : ''} />}
-                                    <label htmlFor="fname">Họ và tên *</label>
+                                    <label htmlFor="fname">Full Name *</label>
                                     <input type="text" id="fname" name="name" className={`form-control mt-2 ps-3 ${formErrors.name ? 'is-invalid' : ''}`} value={data.name} onChange={handleChange} required />
                                     {formErrors.name && <div className="invalid-feedback d-block mb-3">{formErrors.name}</div>}
-                                    <label htmlFor="address">Địa chỉ nhận hàng *</label>
+                                    <label htmlFor="address">Shipping Address *</label>
                                     <input type="text" id="address" name="address" className={`form-control mt-3 ps-3 ${formErrors.address ? 'is-invalid' : ''}`} value={data.address} onChange={handleChange} required />
                                     {formErrors.address && <div className="invalid-feedback d-block mb-3">{formErrors.address}</div>}
-                                    <label htmlFor="phone">Số điện thoại *</label>
+                                    <label htmlFor="phone">Phone Number *</label>
                                     <input type="tel" id="phone" name="phone" className={`form-control mt-2 ps-3 ${formErrors.phone ? 'is-invalid' : ''}`} value={data.phone} onChange={handleChange} required />
                                     {formErrors.phone && <div className="invalid-feedback d-block mb-3">{formErrors.phone}</div>}
-                                    <label htmlFor="email">Địa chỉ Email *</label>
+                                    <label htmlFor="email">Email Address *</label>
                                     <input type="email" id="email" name="email" className={`form-control mt-2 ps-3 ${formErrors.email ? 'is-invalid' : ''}`} value={data.email} onChange={handleChange} required />
                                     {formErrors.email && <div className="invalid-feedback d-block mb-3">{formErrors.email}</div>}
-                                    <label htmlFor="order-notes">Ghi chú đơn hàng (tùy chọn)</label>
+                                    <label htmlFor="order-notes">Order Notes (Optional)</label>
                                     <input type="hidden" name="description" value={data.description} />
-                                    <textarea id="order-notes" className="form-control pt-3 pb-3 ps-3 mt-2" placeholder="Lưu ý cho shipper khi giao hàng..."></textarea>
+                                    <textarea id="order-notes" className="form-control pt-3 pb-3 ps-3 mt-2" placeholder="Special instructions for delivery..."></textarea>
                                     <input type="hidden" name="total" value={priceTotalAll} />
                                     <input type="hidden" name="date" value={date} />
                                     <input type="hidden" name="estimate_date" value={estimate_date} />
@@ -205,7 +206,7 @@ function CheckOut() {
                             </div>
                             <div className="col-lg-6">
                                 <div className="your-order mt-5">
-                                    <h4 className="display-7 text-dark pb-4">Đơn hàng của bạn</h4>
+                                    <h4 className="display-7 text-dark pb-4">Your Order</h4>
                                     <div className="total-price">
                                         {submitError && <div className="alert alert-danger" role="alert">{submitError}</div>}
                                         {formErrors.cart && <div className="alert alert-danger" role="alert">{formErrors.cart}</div>}
@@ -215,18 +216,18 @@ function CheckOut() {
                                                     <img src={getProductImageSrc(item)} alt={getProductName(item)} width={56} height={56} className="object-fit-cover rounded" />
                                                     <div className="flex-grow-1">
                                                         <strong>{getProductName(item)}</strong>
-                                                        <div className="text-muted small">SL: {sanitizeQuantity(item.quantity)} x {formatCurrency(getProductPrice(item))}</div>
+                                                        <div className="text-muted small">Qty: {sanitizeQuantity(item.quantity)} x {formatCurrency(getProductPrice(item))}</div>
                                                     </div>
                                                     <span>{formatCurrency(getProductPrice(item) * sanitizeQuantity(item.quantity))}</span>
                                                 </div>
                                             )) : (
-                                                <p className="text-muted">Đang tải chi tiết sản phẩm. Tổng tiền đơn hàng được hiển thị bên dưới.</p>
+                                                <p className="text-muted">Loading order items. Your order total is shown below.</p>
                                             )}
                                         </div>
                                         <table cellSpacing={0} className="table">
                                             <tbody>
                                                 <tr className="order-total border-bottom pt-2 pb-2 text-uppercase">
-                                                    <th>Tổng cộng</th>
+                                                    <th>Total</th>
                                                     <td data-title="Total">
                                                         <span className="price-amount amount ps-5">
                                                             <bdi>
@@ -240,34 +241,34 @@ function CheckOut() {
                                             <label className="list-group-item d-flex gap-2 border-0">
                                                 <input className="form-check-input flex-shrink-0" type="radio" name="listGroupRadios" id="listGroupRadios1" defaultValue defaultChecked />
                                                 <span>
-                                                    <strong className="text-uppercase">Chuyển khoản ngân hàng / VNPay QR</strong>
-                                                    <small className="d-block text-body-secondary">Quét mã QR thanh toán nhanh chóng qua VNPay hoặc chuyển khoản ngân hàng trực tiếp.</small>
+                                                    <strong className="text-uppercase">Direct Bank Transfer / QR Payment</strong>
+                                                    <small className="d-block text-body-secondary">Scan a QR code or transfer directly from your bank account for instant confirmation.</small>
                                                 </span>
                                             </label>
                                             <label className="list-group-item d-flex gap-2 border-0">
                                                 <input className="form-check-input flex-shrink-0" type="radio" name="listGroupRadios" id="listGroupRadios2" defaultValue />
                                                 <span>
-                                                    <strong className="text-uppercase">Ví điện tử MoMo / ZaloPay</strong>
-                                                    <small className="d-block text-body-secondary">Thanh toán tiện lợi qua các ví điện tử phổ biến tại Việt Nam.</small>
+                                                    <strong className="text-uppercase">Digital Wallet (Apple Pay / PayPal)</strong>
+                                                    <small className="d-block text-body-secondary">Pay quickly and securely using your favorite digital wallet.</small>
                                                 </span>
                                             </label>
                                             <label className="list-group-item d-flex gap-2 border-0">
                                                 <input className="form-check-input flex-shrink-0" type="radio" name="listGroupRadios" id="listGroupRadios3" defaultValue />
                                                 <span>
-                                                    <strong className="text-uppercase">Thanh toán khi nhận hàng (COD)</strong>
-                                                    <small className="d-block text-body-secondary">Thanh toán tiền mặt cho nhân viên giao hàng khi nhận được kiện hàng.</small>
+                                                    <strong className="text-uppercase">Cash on Delivery (COD)</strong>
+                                                    <small className="d-block text-body-secondary">Pay with cash upon delivery when your order arrives at your doorstep.</small>
                                                 </span>
                                             </label>
                                             <label className="list-group-item d-flex gap-2 border-0">
                                                 <input className="form-check-input flex-shrink-0" type="radio" name="listGroupRadios" id="listGroupRadios4" defaultValue />
                                                 <span>
-                                                    <strong className="text-uppercase">Thẻ quốc tế (Visa / Mastercard)</strong>
-                                                    <small className="d-block text-body-secondary">Hỗ trợ thẻ thanh toán quốc tế bảo mật theo chuẩn an ninh PCI-DSS.</small>
+                                                    <strong className="text-uppercase">Credit / Debit Card (Visa / Mastercard)</strong>
+                                                    <small className="d-block text-body-secondary">PCI-DSS compliant card processing for major international credit and debit cards.</small>
                                                 </span>
                                             </label>
                                         </div>
                                         <button type="submit" name="submit" className="btn btn-dark btn-lg text-uppercase btn-rounded-none w-100" disabled={submitting}>
-                                            {submitting ? 'Đang xử lý...' : 'Đặt hàng ngay'}
+                                            {submitting ? 'Processing...' : 'Place an Order'}
                                         </button>
                                     </div>
                                 </div>

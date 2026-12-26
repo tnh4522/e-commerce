@@ -32,7 +32,7 @@ function RelatedProduct({ currentId, categoryId }) {
         e.preventDefault();
         if (!productId) return;
         addProductToCart(productId, 1);
-        setModalMessage('Đã thêm sản phẩm vào giỏ hàng thành công!');
+        setModalMessage('Added product to your cart!');
         setShowModal(true);
     };
 
@@ -53,12 +53,12 @@ function RelatedProduct({ currentId, categoryId }) {
                 <div className="row">
                     <div className="col-md-12">
                         <div className="section-header d-flex justify-content-between mb-4">
-                            <h2 className="section-title">Sản phẩm tương tự</h2>
+                            <h2 className="section-title">Related Products</h2>
                             <div className="d-flex align-items-center">
-                                <Link to="/shop" className="btn-link text-decoration-none">Xem tất cả sản phẩm →</Link>
+                                <Link to="/shop" className="btn-link text-decoration-none">View All Products →</Link>
                                 <div className="swiper-buttons ms-3">
-                                    <button className="swiper-prev products-carousel-prev btn btn-yellow me-1" aria-label="Sản phẩm trước">❮</button>
-                                    <button className="swiper-next products-carousel-next btn btn-yellow" aria-label="Sản phẩm tiếp">❯</button>
+                                    <button className="swiper-prev products-carousel-prev btn btn-yellow me-1" aria-label="Previous product">❮</button>
+                                    <button className="swiper-next products-carousel-next btn btn-yellow" aria-label="Next product">❯</button>
                                 </div>
                             </div>
                         </div>
@@ -88,7 +88,7 @@ function RelatedProduct({ currentId, categoryId }) {
                                             <Link to={'/product/detail/' + item.id} className="text-decoration-none">
                                                 <h3>{getProductName(item)}</h3>
                                             </Link>
-                                            <span className="qty">Đánh giá</span>
+                                            <span className="qty">Rating</span>
                                             <span className="rating ms-2">
                                                 <svg width={20} height={20} className="text-primary"><use xlinkHref="#star-solid" /></svg> 4.5
                                             </span>
@@ -99,7 +99,7 @@ function RelatedProduct({ currentId, categoryId }) {
                                                     onClick={(e) => handleAddToCart(e, item.id)}
                                                     className="nav-link border-0 bg-transparent"
                                                 >
-                                                    Thêm vào giỏ <svg width={18} height={18}><use xlinkHref="#cart" /></svg>
+                                                    Add to Cart <svg width={18} height={18}><use xlinkHref="#cart" /></svg>
                                                 </button>
                                             </div>
                                         </div>

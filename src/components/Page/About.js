@@ -7,11 +7,11 @@ function About() {
             <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
                 <div className="container-fluid">
                     <div className="d-flex justify-content-between">
-                        <h1 className="page-title pb-2">Về chúng tôi</h1>
+                        <h1 className="page-title pb-2">About Us</h1>
                         <nav className="breadcrumb fs-6">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/shop">Cửa hàng</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Giới thiệu</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/shop">Shop</Link>
+                            <span className="breadcrumb-item active" aria-current="page">About</span>
                         </nav>
                     </div>
                 </div>
@@ -21,39 +21,39 @@ function About() {
                     <div className="row">
                         <div className="col-md-12">
                             <blockquote>
-                                "FoodMart cam kết mang nguồn thực phẩm hữu cơ tươi ngon, an toàn và bổ dưỡng nhất từ các nông trại chuẩn xanh đến bữa cơm gia đình bạn mỗi ngày."
+                                "FoodMart is committed to bringing the freshest, safest, and most nutritious organic groceries from certified sustainable farms straight to your family table every day."
                             </blockquote>
                             <p>
-                                <strong>Khởi nguồn từ tình yêu với thiên nhiên và nông nghiệp sạch:</strong> Được thành lập với sứ mệnh kết nối người tiêu dùng với các trang trại nông sản đạt chuẩn VietGAP, GlobalGAP và chuẩn Organic quốc tế, FoodMart tự hào là điểm đến tin cậy của hàng nghìn gia đình yêu thích lối sống lành mạnh.
+                                <strong>Rooted in a passion for nature and clean agriculture:</strong> Founded with the mission of connecting mindful shoppers with USDA Organic and GlobalGAP certified farms, FoodMart is proud to be a trusted everyday destination for thousands of health-conscious households.
                             </p>
                             <p>
-                                Mọi sản phẩm rau củ, trái cây tươi, thịt hải sản, sữa và các loại hạt dinh dưỡng tại FoodMart đều trải qua quy trình kiểm soát chất lượng nghiêm ngặt: từ khâu canh tác tự nhiên không phân bón hóa học, thu hoạch trong ngày, đóng gói cẩn thận cho đến vận chuyển nhanh chóng bảo toàn độ tươi mới tối đa.
+                                Every fruit, vegetable, cut of seafood, dairy bottle, and artisanal snack in our marketplace undergoes strict quality assurance—from chemical-free cultivation and daily morning harvesting to eco-friendly packaging and fast cold-chain delivery.
                             </p>
                         </div>
                     </div>
-                    <h2 className="mt-5 mb-4">Giá Trị Cốt Lõi Của FoodMart</h2>
+                    <h2 className="mt-5 mb-4">FoodMart Core Values</h2>
                     <div className="row g-4">
                         <div className="col-md-4">
                             <div className="card h-100 p-4 border-0 shadow-sm rounded-4">
-                                <h4 className="text-primary mb-3">100% Nguồn Gốc Tự Nhiên</h4>
+                                <h4 className="text-primary mb-3">100% Natural Origin</h4>
                                 <p className="text-muted">
-                                    Chúng tôi cam kết 100% thực phẩm tươi sống có nguồn gốc xuất xứ rõ ràng, thu hoạch tươi mới mỗi ngày và hoàn toàn không dùng chất bảo quản nhân tạo.
+                                    We guarantee full traceability on all fresh produce—harvested daily with zero artificial preservatives or harmful chemical residues.
                                 </p>
                             </div>
                         </div>
                         <div className="col-md-4">
                             <div className="card h-100 p-4 border-0 shadow-sm rounded-4">
-                                <h4 className="text-primary mb-3">Chất Lượng Thượng Hạng</h4>
+                                <h4 className="text-primary mb-3">Premium Quality</h4>
                                 <p className="text-muted">
-                                    Hợp tác cùng các thương hiệu uy tín như Organic Valley, Amber Jar, Sunstar, Heinz nhằm mang đến cho bạn những sản phẩm sạch và thơm ngon nhất.
+                                    Partnering with trusted brands including Organic Valley, Amber Jar, Sunstar, and Heinz to deliver clean, delicious groceries every time.
                                 </p>
                             </div>
                         </div>
                         <div className="col-md-4">
                             <div className="card h-100 p-4 border-0 shadow-sm rounded-4">
-                                <h4 className="text-primary mb-3">Tận Tâm Phục Vụ</h4>
+                                <h4 className="text-primary mb-3">Dedicated Service</h4>
                                 <p className="text-muted">
-                                    Dịch vụ giao hàng nhanh trong ngày, đổi trả linh hoạt nếu không hài lòng và hỗ trợ khách hàng chu đáo 24/7 để bạn an tâm mua sắm.
+                                    Same-day express delivery, hassle-free freshness replacements, and 24/7 customer support so you can shop with complete peace of mind.
                                 </p>
                             </div>
                         </div>

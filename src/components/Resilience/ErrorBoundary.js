@@ -38,7 +38,7 @@ class ErrorBoundary extends React.Component {
     };
 
     handleRestoreDefaults = () => {
-        if (window.confirm('Khôi phục toàn bộ dữ liệu mẫu mặc định của cửa hàng?')) {
+        if (window.confirm('Restore all default store sample data?')) {
             offlineStore.resetToDefaults();
             window.location.reload();
         }
@@ -57,27 +57,27 @@ class ErrorBoundary extends React.Component {
                                             <span style={{ fontSize: '28px' }}>🛡️</span>
                                         </div>
                                         <div>
-                                            <h4 className="mb-1 fw-bold">FoodMart - Chế độ Ổn định Ngoại tuyến</h4>
-                                            <p className="mb-0 text-dark-50 small">Lớp bảo vệ Resilience Layer đã ngăn ngừa lỗi màn hình trắng toàn trang.</p>
+                                            <h4 className="mb-1 fw-bold">FoodMart - Offline Resilience Mode</h4>
+                                            <p className="mb-0 text-dark-50 small">The Resilience Layer prevented a full-page crash.</p>
                                         </div>
                                     </div>
                                 </div>
                                 <div className="card-body p-4 p-md-5">
-                                    <h5 className="fw-semibold text-dark mb-3">Ứng dụng đã được cách ly an toàn</h5>
+                                    <h5 className="fw-semibold text-dark mb-3">Application safely isolated</h5>
                                     <p className="text-secondary mb-4">
-                                        Hệ thống phát hiện sự cố không mong muốn trong khi hiển thị thành phần giao diện. 
-                                        Toàn bộ dữ liệu giỏ hàng và danh mục của bạn vẫn được lưu trữ an toàn trong bộ nhớ cục bộ.
+                                        An unexpected rendering issue occurred in one of the UI components.
+                                        Your shopping cart and catalog data remain safely preserved in local storage.
                                     </p>
 
                                     <div className="d-flex flex-wrap gap-2 mb-4">
                                         <button className="btn btn-primary px-4 py-2" onClick={this.handleReload}>
-                                            🔄 Tải lại trang
+                                            🔄 Reload Page
                                         </button>
                                         <button className="btn btn-outline-secondary px-4 py-2" onClick={this.handleReset}>
-                                            🏠 Về trang chủ
+                                            🏠 Back to Home
                                         </button>
                                         <button className="btn btn-outline-danger px-3 py-2 ms-auto" onClick={this.handleRestoreDefaults}>
-                                            ⚙️ Khôi phục dữ liệu mẫu
+                                            ⚙️ Restore Sample Data
                                         </button>
                                     </div>
 
@@ -87,7 +87,7 @@ class ErrorBoundary extends React.Component {
                                             className="btn btn-link text-decoration-none p-0 text-muted small"
                                             onClick={() => this.setState(s => ({ showDetails: !s.showDetails }))}
                                         >
-                                            {this.state.showDetails ? '▼ Ẩn chi tiết kỹ thuật' : '▶ Xem chi tiết lỗi kỹ thuật (Dành cho Developer)'}
+                                            {this.state.showDetails ? '▼ Hide technical details' : '▶ View technical error details (For Developers)'}
                                         </button>
 
                                         {this.state.showDetails && (

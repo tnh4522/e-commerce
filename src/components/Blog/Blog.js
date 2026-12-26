@@ -51,9 +51,9 @@ function Blog() {
             "SELECT ?item ?itemLabel ?_image ?itemDescription ?country ?countryLabel\n" +
             "WHERE\n" +
             "{\n" +
-            "  ?item wdt:P31 wd:Q2095. # Đối tượng là một món ăn\n" +
-            "  OPTIONAL { ?item wdt:P18 ?_image. } # Lấy ảnh nếu có\n" +
-            "  OPTIONAL { ?item wdt:P495 ?country. } # Lấy quốc gia của món ăn\n" +
+            "  ?item wdt:P31 wd:Q2095. # Item is a food dish\n" +
+            "  OPTIONAL { ?item wdt:P18 ?_image. } # Image if available\n" +
+            "  OPTIONAL { ?item wdt:P495 ?country. } # Country of origin\n" +
             "  SERVICE wikibase:label { bd:serviceParam wikibase:language \"en\". }\n" +
             "}\n" +
             "LIMIT 1000\n" +
@@ -152,11 +152,11 @@ function Blog() {
                 <div className="hero-content py-5 my-5">
                     <div className="container-fluid">
                         <nav className="breadcrumb text-white">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/blog">Trang</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Bài viết</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/blog">Pages</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Blog</span>
                         </nav>
-                        <h1 className="display-1 text-white">Cẩm nang ẩm thực</h1>
+                        <h1 className="display-1 text-white">Culinary Journal</h1>
                     </div>
                 </div>
             </section>
@@ -166,11 +166,11 @@ function Blog() {
                         <div className="container-fluid">
                             <div className="filter-shop d-flex justify-content-between">
                                 <div className="showing-product">
-                                    <p>Hiển thị <span className="text-primary">{countData}</span> kết quả</p>
+                                    <p>Showing <span className="text-primary">{countData}</span> results</p>
                                 </div>
                                 <div className="sort-by">
                                     <select id="input-sort" name="sort" className="form-control" data-filter-sort data-filter-order onChange={sortData} style={{ 'border': '1px solid #ffc43f' }} >
-                                        <option value='default'> -- Lọc theo quốc gia -- </option>
+                                        <option value='default'> -- Filter by country -- </option>
                                         {fetchCountry()}
                                     </select>
                                 </div>
@@ -181,7 +181,7 @@ function Blog() {
                         </div>
                     ) :
                     (
-                        <Spin tip="Đang tải dữ liệu..." size="large">
+                        <Spin tip="Loading articles..." size="large">
                             {content}
                         </Spin>
                     )

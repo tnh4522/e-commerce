@@ -8,7 +8,7 @@ function Footer() {
                     <div className="row">
                         <div className="col-lg-3 col-md-6 col-sm-6">
                             <div className="footer-menu">
-                                <img src={require('../../images/logo.png')} alt="logo" />
+                                <img src={require('../../images/logo.png')} alt="FoodMart logo" />
                                 <div className="social-links mt-5">
                                     <ul className="d-flex list-unstyled gap-2">
                                         <li>
@@ -37,86 +37,86 @@ function Footer() {
                         </div>
                         <div className="col-md-2 col-sm-6">
                             <div className="footer-menu">
-                                <h5 className="widget-title">Về FoodMart</h5>
+                                <h5 className="widget-title">FoodMart</h5>
                                 <ul className="menu-list list-unstyled">
                                     <li className="menu-item">
-                                        <Link to="/about" className="nav-link">Giới thiệu</Link>
+                                        <Link to="/about" className="nav-link">About Us</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="#" className="nav-link">Điều khoản dịch vụ</Link>
+                                        <Link to="#" className="nav-link">Terms of Service</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="/blog" className="nav-link">Góc sức khỏe</Link>
+                                        <Link to="/blog" className="nav-link">Our Journal</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="#" className="nav-link">Tuyển dụng</Link>
+                                        <Link to="#" className="nav-link">Careers</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="#" className="nav-link">Chương trình đối tác</Link>
+                                        <Link to="#" className="nav-link">Affiliate Program</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="#" className="nav-link">Tin tức báo chí</Link>
+                                        <Link to="#" className="nav-link">Press &amp; News</Link>
                                     </li>
                                 </ul>
                             </div>
                         </div>
                         <div className="col-md-2 col-sm-6">
                             <div className="footer-menu">
-                                <h5 className="widget-title">Chăm sóc khách hàng</h5>
+                                <h5 className="widget-title">Customer Service</h5>
                                 <ul className="menu-list list-unstyled">
                                     <li className="menu-item">
-                                        <Link to="#" className="nav-link">Câu hỏi thường gặp</Link>
+                                        <Link to="#" className="nav-link">FAQ</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="/contact" className="nav-link">Liên hệ hỗ trợ</Link>
+                                        <Link to="/contact" className="nav-link">Contact Support</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="#" className="nav-link">Chính sách bảo mật</Link>
+                                        <Link to="#" className="nav-link">Privacy Policy</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="#" className="nav-link">Đổi trả &amp; Hoàn tiền</Link>
+                                        <Link to="#" className="nav-link">Returns &amp; Refunds</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="#" className="nav-link">Chính sách Cookie</Link>
+                                        <Link to="#" className="nav-link">Cookie Policy</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="#" className="nav-link">Chính sách giao hàng</Link>
+                                        <Link to="#" className="nav-link">Delivery Information</Link>
                                     </li>
                                 </ul>
                             </div>
                         </div>
                         <div className="col-md-2 col-sm-6">
                             <div className="footer-menu">
-                                <h5 className="widget-title">Khám phá</h5>
+                                <h5 className="widget-title">Explore</h5>
                                 <ul className="menu-list list-unstyled">
                                     <li className="menu-item">
-                                        <Link to="/shop" className="nav-link">Cửa hàng thực phẩm</Link>
+                                        <Link to="/shop" className="nav-link">Grocery Shop</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="/gemini-modal" className="nav-link">Gợi ý món ngon</Link>
+                                        <Link to="/gemini-modal" className="nav-link">AI Recipe Finder</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="/order" className="nav-link">Tra cứu đơn hàng</Link>
+                                        <Link to="/order" className="nav-link">Track Orders</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="/wish-list" className="nav-link">Danh sách yêu thích</Link>
+                                        <Link to="/wish-list" className="nav-link">Wishlist</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="/cart" className="nav-link">Giỏ hàng</Link>
+                                        <Link to="/cart" className="nav-link">Shopping Cart</Link>
                                     </li>
                                     <li className="menu-item">
-                                        <Link to="/blog" className="nav-link">Cẩm nang dinh dưỡng</Link>
+                                        <Link to="/blog" className="nav-link">Nutrition Guide</Link>
                                     </li>
                                 </ul>
                             </div>
                         </div>
                         <div className="col-lg-3 col-md-6 col-sm-6">
                             <div className="footer-menu">
-                                <h5 className="widget-title">Đăng ký nhận tin</h5>
-                                <p>Đăng ký nhận bản tin để cập nhật những ưu đãi hấp dẫn và thực phẩm tươi mới mỗi ngày.</p>
+                                <h5 className="widget-title">Subscribe Us</h5>
+                                <p>Subscribe to our newsletter to receive updates about our grand offers and daily fresh arrivals.</p>
                                 <form className="d-flex mt-3 gap-0" onSubmit={(e) => e.preventDefault()}>
-                                    <input className="form-control rounded-start rounded-0 bg-light" type="email" placeholder="Nhập địa chỉ email..." aria-label="Email" />
-                                    <button className="btn btn-dark rounded-end rounded-0" type="submit">Đăng ký</button>
+                                    <input className="form-control rounded-start rounded-0 bg-light" type="email" placeholder="Email Address" aria-label="Email Address" />
+                                    <button className="btn btn-dark rounded-end rounded-0" type="submit">Subscribe</button>
                                 </form>
                             </div>
                         </div>
@@ -127,7 +127,7 @@ function Footer() {
                 <div className="container-fluid">
                     <div className="row">
                         <div className="col-md-6 copyright">
-                            <p>© 2025 Foodmart. Tất cả quyền được bảo lưu. Siêu thị thực phẩm hữu cơ &amp; tươi sạch.</p>
+                            <p>© 2025 FoodMart. All rights reserved. Fresh Organic Grocery Marketplace.</p>
                         </div>
                     </div>
                 </div>

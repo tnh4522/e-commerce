@@ -54,7 +54,7 @@ function ShopPagination(props) {
             </div>
             <nav className="navigation paging-navigation text-center py-4" role="navigation">
                 <ul className="pagination loop-pagination justify-content-center align-items-center">
-                    {/* Nút trang trước */}
+                    {/* Previous page button */}
                     <li className={`page-item ${page === 1 ? 'disabled' : ''}`}>
                         <Link className="page-link" to="#" onClick={(event) => changePage(page - 1, event)} aria-label="Previous page">❮</Link>
                     </li>
@@ -69,7 +69,7 @@ function ShopPagination(props) {
                             </Link>
                         </li>
                     ))}
-                    {/* Nút trang sau */}
+                    {/* Next page button */}
                     <li className={`page-item ${page === totalPages ? 'disabled' : ''}`}>
                         <Link className="page-link" to="#" onClick={(event) => changePage(page + 1, event)} aria-label="Next page">❯</Link>
                     </li>

@@ -47,7 +47,7 @@ function ProductItem({ item, isWishlist, onWishlistToggle, onAddToCart }) {
                 type="button"
                 onClick={(e) => onWishlistToggle && onWishlistToggle(e, item.id)}
                 className={`btn-wishlist border-0 bg-transparent ${isWishlist ? 'red-heart' : ''}`}
-                aria-label={isWishlist ? 'Xóa khỏi yêu thích' : 'Thêm vào yêu thích'}
+                aria-label={isWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
             >
                 <svg width={24} height={24}><use xlinkHref="#heart" /></svg>
             </button>
@@ -65,7 +65,7 @@ function ProductItem({ item, isWishlist, onWishlistToggle, onAddToCart }) {
             <Link to={'/product/detail/' + item.id} className="text-decoration-none">
                 <h3>{getProductName(item)}</h3>
             </Link>
-            <span className="qty">Đánh giá</span>
+            <span className="qty">Rating</span>
             <span className="rating ms-1">
                 <svg width={20} height={20} className="text-primary"><use xlinkHref="#star-solid" /></svg> 4.5
             </span>
@@ -78,7 +78,7 @@ function ProductItem({ item, isWishlist, onWishlistToggle, onAddToCart }) {
                             type="button"
                             className="quantity-left-minus btn btn-danger btn-number d-flex align-items-center justify-content-center"
                             onClick={handleMinus}
-                            aria-label="Giảm số lượng"
+                            aria-label="Decrease quantity"
                             style={{ width: '30px', height: '36px', padding: 0 }}
                         >
                             <svg width={14} height={14}><use xlinkHref="#minus" /></svg>
@@ -91,7 +91,7 @@ function ProductItem({ item, isWishlist, onWishlistToggle, onAddToCart }) {
                         value={quantity}
                         onChange={handleQuantityChange}
                         onBlur={handleBlur}
-                        aria-label="Số lượng"
+                        aria-label="Quantity"
                         style={{ height: '36px', fontWeight: 'bold' }}
                     />
                     <span className="input-group-btn">
@@ -99,7 +99,7 @@ function ProductItem({ item, isWishlist, onWishlistToggle, onAddToCart }) {
                             type="button"
                             className="quantity-right-plus btn btn-success btn-number d-flex align-items-center justify-content-center"
                             onClick={handlePlus}
-                            aria-label="Tăng số lượng"
+                            aria-label="Increase quantity"
                             style={{ width: '30px', height: '36px', padding: 0 }}
                         >
                             <svg width={14} height={14}><use xlinkHref="#plus" /></svg>
@@ -111,9 +111,9 @@ function ProductItem({ item, isWishlist, onWishlistToggle, onAddToCart }) {
                     type="button"
                     className="nav-link border-0 bg-transparent d-flex align-items-center gap-1 p-0 text-nowrap"
                     onClick={handleAddToCartClick}
-                    title="Thêm vào giỏ hàng"
+                    title="Add to cart"
                 >
-                    <span className="small">Thêm vào giỏ</span>
+                    <span className="small">Add to Cart</span>
                     <svg width={18} height={18}><use xlinkHref="#cart" /></svg>
                 </button>
             </div>

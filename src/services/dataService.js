@@ -154,12 +154,12 @@ const dataService = {
             // Absolute fallback default mock product
             product = {
                 id: 1,
-                name: "Cà chua chùm tươi hữu cơ Đà Lạt",
-                price: 45000,
+                name: "Organic Vine Tomatoes",
+                price: 4.5,
                 image: '["thumb-tomatoes.png","product-thumb-2.png"]',
                 idCategory: 1,
                 idBrand: 5,
-                detail: "Cà chua đỏ hữu cơ mọng nước, giàu lycopene và vitamin C. Được thu hoạch tươi từ nông trại xanh mỗi ngày, thích hợp cho món salad và nấu sốt.",
+                detail: "Juicy organic red vine tomatoes rich in lycopene and vitamin C. Harvested fresh daily from certified farms, ideal for salads and homemade sauces.",
                 status: 1
             };
         }
@@ -167,11 +167,11 @@ const dataService = {
         // Enrich with detailed mockup attributes for product detail page
         return {
             ...product,
-            origin: product.origin || 'Nông trại sinh thái Đà Lạt, Lâm Đồng (Việt Nam)',
-            weight: product.weight || 'Hộp 500g tiêu chuẩn',
-            standard: product.standard || 'Chứng nhận VietGAP / Nông sản Hữu cơ Organic',
-            expiry: product.expiry || '3 - 5 ngày (Bảo quản mát 4°C - 8°C)',
-            storage: product.storage || 'Bảo quản trong ngăn mát tủ lạnh, rửa sạch trước khi dùng',
+            origin: product.origin || 'Green Valley Certified Organic Farm, California, USA',
+            weight: product.weight || 'Standard 500g Pack',
+            standard: product.standard || 'USDA Organic / GlobalGAP Certified',
+            expiry: product.expiry || '3 - 5 days (Keep refrigerated at 4°C - 8°C)',
+            storage: product.storage || 'Store in the refrigerator crisper drawer and rinse gently before use',
             rating: product.rating || 4.9,
             reviewsCount: product.reviewsCount || 128,
             soldCount: product.soldCount || 342,

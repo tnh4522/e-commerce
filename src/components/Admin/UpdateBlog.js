@@ -77,7 +77,7 @@ function UpdateBlog() {
                     setError('');
                     navigate('/admin/manage-blog');
                 } else {
-                    setError(response.data?.error || 'Cập nhật thất bại');
+                    setError(response.data?.error || 'Failed to update blog post');
                 }
             })
             .catch((error) => {
@@ -95,11 +95,11 @@ function UpdateBlog() {
             <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
                 <div className="container-fluid">
                     <div className="d-flex justify-content-between">
-                        <h1 className="page-title pb-2">Cập nhật bài viết</h1>
+                        <h1 className="page-title pb-2">Update Blog Post</h1>
                         <nav className="breadcrumb fs-6">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/admin">Quản trị</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Cập nhật</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/admin">Admin</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Update</span>
                         </nav>
                     </div>
                 </div>
@@ -108,41 +108,41 @@ function UpdateBlog() {
                 <div className="container-sm">
                     <form className='row g-3 p-4 border shadow-sm rounded-3 bg-white needs-validation was-validated' noValidate encType="multipart/form-data" method='post' onSubmit={handleSubmit}>
                         <div className='col-md-4'>
-                            <label className="form-label fw-semibold">Mã tác giả</label>
+                            <label className="form-label fw-semibold">Author ID</label>
                             <input className='form-control' type="text" name="idAuth" onChange={handleChange} value={data.idAuth} required />
                             <div className="invalid-feedback">
-                                Vui lòng nhập mã tác giả.
+                                Please enter an author ID.
                             </div>
                         </div>
                         <div className='col-md-8'>
-                            <label className="form-label fw-semibold">Tiêu đề bài viết *</label>
+                            <label className="form-label fw-semibold">Post Title *</label>
                             <input className='form-control' type="text" name="title" onChange={handleChange} value={data.title} required />
                             <div className="invalid-feedback">
-                                Vui lòng nhập tiêu đề bài viết.
+                                Please enter a post title.
                             </div>
                         </div>
                         <div className='col-md-12'>
-                            <label className="form-label fw-semibold">Tóm tắt ngắn (Description) *</label>
+                            <label className="form-label fw-semibold">Short Description *</label>
                             <input className='form-control' type="text" name="description" onChange={handleChange} value={data.description} required />
                             <div className="invalid-feedback">
-                                Vui lòng nhập tóm tắt nội dung.
+                                Please enter a short description.
                             </div>
                         </div>
                         <div className='col-md-12'>
-                            <label className="form-label fw-semibold">Hình ảnh minh họa *</label>
+                            <label className="form-label fw-semibold">Featured Image *</label>
                             <input className='form-control' type="file" name='image' onChange={handleChangeImage} accept=".png, .jpg, .jpeg" />
-                            {data.image && <div className="form-text">Ảnh hiện tại: {data.image}</div>}
+                            {data.image && <div className="form-text">Current image: {data.image}</div>}
                         </div>
                         <div className='col-md-12'>
-                            <label className="form-label fw-semibold">Nội dung chi tiết bài viết *</label>
+                            <label className="form-label fw-semibold">Post Content *</label>
                             <textarea className='form-control' name="content" rows={6} onChange={handleChange} value={data.content} required></textarea>
                             <div className="invalid-feedback">
-                                Vui lòng nhập nội dung chi tiết bài viết.
+                                Please enter the post content.
                             </div>
                         </div>
                         <div className="d-flex gap-2 mt-4">
-                            <button type="submit" className="btn btn-primary px-4 py-2">Lưu cập nhật</button>
-                            <button type="button" className="btn btn-secondary px-4 py-2" onClick={turnBackButton}>Quay lại</button>
+                            <button type="submit" className="btn btn-primary px-4 py-2">Save Changes</button>
+                            <button type="button" className="btn btn-secondary px-4 py-2" onClick={turnBackButton}>Go Back</button>
                         </div>
                     </form>
                     <div className='col-md-12 mt-3'>

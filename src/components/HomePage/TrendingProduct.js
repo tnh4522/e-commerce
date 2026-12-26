@@ -37,7 +37,7 @@ function TrendingProduct() {
 
     function handleAddToCart(productId, quantity = 1) {
         addProductToCart(productId, quantity);
-        setModalMessage(`Đã thêm ${quantity} sản phẩm vào giỏ hàng thành công!`);
+        setModalMessage(`Added ${quantity} ${quantity === 1 ? 'item' : 'items'} to your cart!`);
         setShowModal(true);
     }
 
@@ -55,10 +55,10 @@ function TrendingProduct() {
             localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
             setWishlist(updatedWishlist);
 
-            setModalMessage(isWishlistItem ? 'Đã xóa khỏi danh sách yêu thích!' : 'Đã thêm vào danh sách yêu thích!');
+            setModalMessage(isWishlistItem ? 'Removed from wishlist!' : 'Added to wishlist!');
             setShowModal(true);
         } else {
-            alert('Vui lòng đăng nhập để sử dụng tính năng này!');
+            alert('Please sign in to use this feature!');
             navigater('/login');
         }
     }
@@ -145,10 +145,10 @@ function TrendingProduct() {
                         <div className="col-md-12">
                             <div className="bootstrap-tabs product-tabs">
                                 <div className="tabs-header d-flex justify-content-between border-bottom my-5">
-                                    <h3>Sản phẩm nổi bật</h3>
+                                    <h3>Trending Products</h3>
                                     <nav>
                                         <div className="nav nav-tabs" id="nav-tab" role="tablist">
-                                            <button className="nav-link text-uppercase fs-6 active border-0 bg-transparent" id="nav-all-tab" data-bs-toggle="tab" data-bs-target="#nav-all" type="button" role="tab" aria-controls="nav-all" aria-selected="true">Tất cả</button>
+                                            <button className="nav-link text-uppercase fs-6 active border-0 bg-transparent" id="nav-all-tab" data-bs-toggle="tab" data-bs-target="#nav-all" type="button" role="tab" aria-controls="nav-all" aria-selected="true">All</button>
                                             {renderCategories()}
                                         </div>
                                     </nav>

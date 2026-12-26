@@ -33,7 +33,7 @@ function Shop() {
                 if (!isMounted) return;
                 setProducts([]);
                 setRecords([]);
-                setError('Không thể tải danh sách sản phẩm. Đang chuyển sang dữ liệu dự phòng.');
+                setError('Unable to load products. Switching to fallback catalog.');
             })
             .finally(() => {
                 if (isMounted) setLoading(false);
@@ -56,7 +56,7 @@ function Shop() {
 
     function handleAddToCart(productId, quantity = 1) {
         addProductToCart(productId, quantity);
-        setModalMessage(`Đã thêm ${quantity} sản phẩm vào giỏ hàng thành công!`);
+        setModalMessage(`Added ${quantity} ${quantity === 1 ? 'item' : 'items'} to your cart!`);
         setShowModal(true);
     }
 
@@ -74,10 +74,10 @@ function Shop() {
             localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
             setWishlist(updatedWishlist);
 
-            setModalMessage(isWishlistItem ? 'Đã xóa khỏi danh sách yêu thích!' : 'Đã thêm vào danh sách yêu thích!');
+            setModalMessage(isWishlistItem ? 'Removed from wishlist!' : 'Added to wishlist!');
             setShowModal(true);
         } else {
-            alert('Vui lòng đăng nhập để sử dụng tính năng này!');
+            alert('Please sign in to use this feature!');
             navigater('/login');
         }
     }
@@ -134,11 +134,11 @@ function Shop() {
             <section className="py-5 mb-5" style={{ background: `url(${backgroundPattern})` }}>
                 <div className="container-fluid">
                     <div className="d-flex justify-content-between">
-                        <h1 className="page-title pb-2">Cửa hàng</h1>
+                        <h1 className="page-title pb-2">Shop</h1>
                         <nav className="breadcrumb fs-6">
-                            <Link className="breadcrumb-item nav-link" to="/">Trang chủ</Link>
-                            <Link className="breadcrumb-item nav-link" to="/shop">Trang</Link>
-                            <span className="breadcrumb-item active" aria-current="page">Cửa hàng</span>
+                            <Link className="breadcrumb-item nav-link" to="/">Home</Link>
+                            <Link className="breadcrumb-item nav-link" to="/shop">Pages</Link>
+                            <span className="breadcrumb-item active" aria-current="page">Shop</span>
                         </nav>
                     </div>
                 </div>
@@ -149,32 +149,32 @@ function Shop() {
                         <main className="main-content">
                             <div className="filter-shop d-flex justify-content-between">
                                 <div className="showing-product">
-                                    <p>Hiển thị 1–{records.length} trên {products.length} kết quả</p>
+                                    <p>Showing 1–{records.length} of {products.length} results</p>
                                 </div>
                                 <div className="sort-by">
                                     <select id="input-sort" className="form-control" data-filter-sort="sortOrder" data-filter-order="desc" onChange={handleChanges}>
-                                        <option value="">Thứ tự mặc định</option>
-                                        <option value="name_a_z">Tên (A - Z)</option>
-                                        <option value="name_z_a">Tên (Z - A)</option>
-                                        <option value="price_low_high">Giá (Thấp - Cao)</option>
-                                        <option value="price_high_low">Giá (Cao - Thấp)</option>
+                                        <option value="">Default Sorting</option>
+                                        <option value="name_a_z">Name (A - Z)</option>
+                                        <option value="name_z_a">Name (Z - A)</option>
+                                        <option value="price_low_high">Price (Low - High)</option>
+                                        <option value="price_high_low">Price (High - Low)</option>
                                     </select>
                                 </div>
                             </div>
                             <div className="mb-3">
-                                <input type="text" className="form-control" placeholder="Tìm kiếm sản phẩm theo tên..." onChange={Filter} />
+                                <input type="text" className="form-control" placeholder="Search products by name..." onChange={Filter} />
                             </div>
                             {loading ? (
                                 <div className="text-center py-5">
                                     <div className="spinner-border text-primary" role="status">
-                                        <span className="visually-hidden">Đang tải sản phẩm...</span>
+                                        <span className="visually-hidden">Loading products...</span>
                                     </div>
                                 </div>
                             ) : error ? (
                                 <div className="alert alert-warning" role="alert">{error}</div>
                             ) : records.length === 0 ? (
                                 <div className="empty-state text-center py-5">
-                                    <p className="lead">Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại.</p>
+                                    <p className="lead">No products match the current filter.</p>
                                 </div>
                             ) : (
                                 <div className="product-grid row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5">

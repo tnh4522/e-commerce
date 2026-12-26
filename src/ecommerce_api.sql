@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Hôte : 127.0.0.1
--- Généré le : mar. 25 juin 2024 à 06:38
--- Version du serveur : 10.4.28-MariaDB
--- Version de PHP : 8.2.4
+-- Host: 127.0.0.1
+-- Generation Time: Jun 25, 2024 at 06:38 AM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `ecommerce_api`
+-- Database: `ecommerce_api`
 --
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `blog`
+-- Table structure for table `blog`
 --
 
 CREATE TABLE `blog` (
@@ -39,7 +39,7 @@ CREATE TABLE `blog` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Déchargement des données de la table `blog`
+-- Dumping data for table `blog`
 --
 
 INSERT INTO `blog` (`id`, `title`, `image`, `description`, `content`, `id_auth`, `created_at`, `updated_at`) VALUES
@@ -52,7 +52,7 @@ INSERT INTO `blog` (`id`, `title`, `image`, `description`, `content`, `id_auth`,
 -- --------------------------------------------------------
 
 --
--- Structure de la table `blogs`
+-- Table structure for table `blogs`
 --
 
 CREATE TABLE `blogs` (
@@ -67,7 +67,7 @@ CREATE TABLE `blogs` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `brand`
+-- Table structure for table `brand`
 --
 
 CREATE TABLE `brand` (
@@ -78,19 +78,21 @@ CREATE TABLE `brand` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `brand`
+-- Dumping data for table `brand`
 --
 
 INSERT INTO `brand` (`id`, `brand`, `created_at`, `updated_at`) VALUES
-(3, 'Owen', '2023-03-07 13:30:49', '2023-03-07 13:30:49'),
-(4, 'An Phước Pierre Cardin', '2023-03-07 13:30:54', '2023-03-07 13:30:54'),
-(5, 'Việt Tiến', '2023-03-07 13:31:06', '2023-03-07 13:31:06'),
-(6, 'Top4man', '2023-03-07 13:31:17', '2023-03-07 13:31:17');
+(1, 'Organic Valley', '2023-03-07 13:30:49', '2023-03-07 13:30:49'),
+(2, 'Sunstar', '2023-03-07 13:30:54', '2023-03-07 13:30:54'),
+(3, 'Amber Jar', '2023-03-07 13:31:06', '2023-03-07 13:31:06'),
+(4, 'Heinz', '2023-03-07 13:31:17', '2023-03-07 13:31:17'),
+(5, 'Fresh Nature', '2023-03-07 13:31:20', '2023-03-07 13:31:20'),
+(6, 'Pure Harvest', '2023-03-07 13:31:25', '2023-03-07 13:31:25');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `category`
+-- Table structure for table `category`
 --
 
 CREATE TABLE `category` (
@@ -101,22 +103,22 @@ CREATE TABLE `category` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `category`
+-- Dumping data for table `category`
 --
 
 INSERT INTO `category` (`id`, `category`, `created_at`, `updated_at`) VALUES
-(1, 'Vegetable', '2023-03-07 13:16:20', '2023-03-07 13:16:20'),
-(2, 'Breads', '2023-03-07 13:16:25', '2023-03-07 13:16:25'),
+(1, 'Organic Vegetables', '2023-03-07 13:16:20', '2023-03-07 13:16:20'),
+(2, 'Fresh Bakery', '2023-03-07 13:16:25', '2023-03-07 13:16:25'),
 (3, 'Fruit Juices', '2023-03-07 13:16:32', '2023-03-07 13:16:32'),
-(4, 'Beverages', '2023-03-07 13:16:32', '2023-03-07 13:16:25'),
-(5, 'Meet Products', '2023-03-07 13:16:32', '2023-03-07 13:16:25'),
-(6, 'Sweets', '2023-03-07 13:16:32', '2023-03-07 13:16:28'),
-(7, 'Fruits', '2023-03-07 13:16:32', '2023-03-07 13:16:28');
+(4, 'Beverages & Dairy', '2023-03-07 13:16:32', '2023-03-07 13:16:25'),
+(5, 'Meat & Seafood', '2023-03-07 13:16:32', '2023-03-07 13:16:25'),
+(6, 'Sweets & Honey', '2023-03-07 13:16:32', '2023-03-07 13:16:28'),
+(7, 'Fresh Fruits', '2023-03-07 13:16:32', '2023-03-07 13:16:28');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `comment`
+-- Table structure for table `comment`
 --
 
 CREATE TABLE `comment` (
@@ -132,16 +134,16 @@ CREATE TABLE `comment` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `comment`
+-- Dumping data for table `comment`
 --
 
 INSERT INTO `comment` (`id`, `id_blog`, `id_user`, `name_user`, `id_comment`, `comment`, `image_user`, `created_at`, `updated_at`) VALUES
-(1, 4, 4, 'Huy Tran', 0, 'Hello Mọi người', 'reviewer-1.jpg', '2023-09-17 19:11:00', '2023-09-17 19:11:00');
+(1, 4, 4, 'Huy Tran', 0, 'Hello everyone!', 'reviewer-1.jpg', '2023-09-17 19:11:00', '2023-09-17 19:11:00');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `contact`
+-- Table structure for table `contact`
 --
 
 CREATE TABLE `contact` (
@@ -159,7 +161,7 @@ CREATE TABLE `contact` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `country`
+-- Table structure for table `country`
 --
 
 CREATE TABLE `country` (
@@ -168,18 +170,18 @@ CREATE TABLE `country` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `country`
+-- Dumping data for table `country`
 --
 
 INSERT INTO `country` (`id`, `name`) VALUES
-(1, 'vietnam'),
-(2, 'japan'),
-(3, 'china');
+(1, 'United States'),
+(2, 'Japan'),
+(3, 'United Kingdom');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `migrations`
+-- Table structure for table `migrations`
 --
 
 CREATE TABLE `migrations` (
@@ -189,7 +191,7 @@ CREATE TABLE `migrations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `migrations`
+-- Dumping data for table `migrations`
 --
 
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
@@ -236,7 +238,7 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `oauth_access_tokens`
+-- Table structure for table `oauth_access_tokens`
 --
 
 CREATE TABLE `oauth_access_tokens` (
@@ -254,7 +256,7 @@ CREATE TABLE `oauth_access_tokens` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `oauth_auth_codes`
+-- Table structure for table `oauth_auth_codes`
 --
 
 CREATE TABLE `oauth_auth_codes` (
@@ -269,7 +271,7 @@ CREATE TABLE `oauth_auth_codes` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `oauth_clients`
+-- Table structure for table `oauth_clients`
 --
 
 CREATE TABLE `oauth_clients` (
@@ -288,7 +290,7 @@ CREATE TABLE `oauth_clients` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `oauth_personal_access_clients`
+-- Table structure for table `oauth_personal_access_clients`
 --
 
 CREATE TABLE `oauth_personal_access_clients` (
@@ -301,7 +303,7 @@ CREATE TABLE `oauth_personal_access_clients` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `oauth_refresh_tokens`
+-- Table structure for table `oauth_refresh_tokens`
 --
 
 CREATE TABLE `oauth_refresh_tokens` (
@@ -314,7 +316,7 @@ CREATE TABLE `oauth_refresh_tokens` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `one_page`
+-- Table structure for table `one_page`
 --
 
 CREATE TABLE `one_page` (
@@ -330,7 +332,7 @@ CREATE TABLE `one_page` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `orders`
+-- Table structure for table `orders`
 --
 
 CREATE TABLE `orders` (
@@ -350,20 +352,20 @@ CREATE TABLE `orders` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Déchargement des données de la table `orders`
+-- Dumping data for table `orders`
 --
 
 INSERT INTO `orders` (`id`, `address`, `created_at`, `description`, `email`, `name`, `phone`, `total`, `updated_at`, `user_id`, `date`, `status`, `payment_method`) VALUES
-(1, 'Hòa Sơn, Hòa Vang, Đà Nẵng', NULL, 'VNQR0777408164', 'tnh2045@gmail.com', 'Trần Ngọc Huy ', '0777408164', 3000, NULL, 31, '2024-06-10 11:03:43.000000', 'Payment', 'QR VN PAY'),
-(3, 'Đà Nẵng', NULL, 'VNQR0918207976', 'tn2222@gmail.com', 'Huy Trần', '0918207976', 5000, NULL, 19, '2024-06-10T12:17:07.292Z', 'payment', 'QR VNPay'),
-(4, 'Đà Nẵng', NULL, 'VNQR0918207976', 'tn2222@gmail.com', 'Huy Trần', '0918207976', 9000, NULL, 19, '2024-06-10T12:17:07.292Z', 'payment', 'QR VNPay'),
-(5, 'Đà Nẵng', NULL, 'VNQR0918207976', 'tn2222@gmail.com', 'Huy Trần', '0918207976', 3000, NULL, 19, '2024-06-10T12:30:48.692Z', 'payment', 'QR VNPay'),
-(6, 'Đà Nẵng', NULL, 'VNQR0918207976', 'tn2222@gmail.com', 'Huy Trần', '0918207976', 3000, NULL, 19, '2024-06-10T12:30:48.692Z', 'payment', 'QR VNPay');
+(1, '123 Market Street, San Francisco, CA', NULL, 'ORD-1001', 'admin@foodmart.com', 'Alex Morgan', '+1-415-555-0148', 25, NULL, 31, '2024-06-10 11:03:43.000000', 'Paid', 'Online Payment (QR)'),
+(3, '456 Orchard Lane, Portland, OR', NULL, 'ORD-1003', 'seller@foodmart.com', 'Daniel Brooks', '+1-503-555-0192', 32, NULL, 19, '2024-06-10T12:17:07.292Z', 'Paid', 'Online Payment (QR)'),
+(4, '456 Orchard Lane, Portland, OR', NULL, 'ORD-1004', 'seller@foodmart.com', 'Daniel Brooks', '+1-503-555-0192', 45, NULL, 19, '2024-06-10T12:17:07.292Z', 'Paid', 'Online Payment (QR)'),
+(5, '789 Oak Avenue, Seattle, WA', NULL, 'ORD-1005', 'user@foodmart.com', 'Emily Carter', '+1-206-555-0164', 18, NULL, 19, '2024-06-10T12:30:48.692Z', 'Paid', 'Online Payment (QR)'),
+(6, '789 Oak Avenue, Seattle, WA', NULL, 'ORD-1006', 'user@foodmart.com', 'Emily Carter', '+1-206-555-0164', 21, NULL, 19, '2024-06-10T12:30:48.692Z', 'Paid', 'Online Payment (QR)');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `order_detail`
+-- Table structure for table `order_detail`
 --
 
 CREATE TABLE `order_detail` (
@@ -376,7 +378,7 @@ CREATE TABLE `order_detail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Déchargement des données de la table `order_detail`
+-- Dumping data for table `order_detail`
 --
 
 INSERT INTO `order_detail` (`id`, `created_at`, `order_id`, `product_id`, `quantity`, `updated_at`) VALUES
@@ -395,7 +397,7 @@ INSERT INTO `order_detail` (`id`, `created_at`, `order_id`, `product_id`, `quant
 -- --------------------------------------------------------
 
 --
--- Structure de la table `order_detail_products`
+-- Table structure for table `order_detail_products`
 --
 
 CREATE TABLE `order_detail_products` (
@@ -406,7 +408,7 @@ CREATE TABLE `order_detail_products` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `password_resets`
+-- Table structure for table `password_resets`
 --
 
 CREATE TABLE `password_resets` (
@@ -418,7 +420,7 @@ CREATE TABLE `password_resets` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `personal_access_token`
+-- Table structure for table `personal_access_token`
 --
 
 CREATE TABLE `personal_access_token` (
@@ -435,7 +437,7 @@ CREATE TABLE `personal_access_token` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `personal_access_tokens`
+-- Table structure for table `personal_access_tokens`
 --
 
 CREATE TABLE `personal_access_tokens` (
@@ -453,7 +455,7 @@ CREATE TABLE `personal_access_tokens` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `product`
+-- Table structure for table `product`
 --
 
 CREATE TABLE `product` (
@@ -477,30 +479,30 @@ CREATE TABLE `product` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `product`
+-- Dumping data for table `product`
 --
 
 INSERT INTO `product` (`id`, `id_category`, `id_brand`, `id_user`, `name`, `image`, `web_id`, `price`, `status`, `sale`, `condition`, `detail`, `company_profile`, `highlight`, `active`, `created_at`, `updated_at`) VALUES
-(2, 2, 5, '19', 'Love Corn', '[\"product-large-1.jpg\",\"product-large-2.jpg\",\"product-large-3.jpg\",\"product-large-4.jpg\",\"product-large-5.jpg\"]', '2', 1000, 0, NULL, '0', 'test', 'test', 0, 0, '2023-03-07 18:17:29', '2023-03-07 18:17:43'),
-(4, 7, 3, '19', 'Avocado', '[\"thumb-avocado.png\",\"thumb-avocado.png\",\"thumb-avocado.png\",\"thumb-avocado.png\",\"thumb-avocado.png\"]', '1', 2000, 1, 30, '0', 'huy', '3', 0, 0, '2023-03-07 18:55:35', '2023-10-04 12:45:36'),
-(5, 7, 3, '22', 'Bananas', '[\"thumb-bananas.png\",\"thumb-bananas.png\",\"thumb-bananas.png\",\"thumb-bananas.png\",\"thumb-bananas.png\"]', '2', 3000, 0, NULL, '1', 'Áo thun nam đen có họa tiết phối màu', 'LocalBrand', 0, 0, '2023-10-02 20:25:32', '2023-10-02 20:25:32'),
-(7, 6, 3, '23', 'Biscuits', '[\"thumb-biscuits.png\",\"thumb-biscuits.png\",\"thumb-biscuits.png\",\"thumb-biscuits.png\",\"thumb-biscuits.png\"]', '3', 6000, 0, NULL, '1', 'Màu đen', 'LocalBrand', 0, 0, '2023-10-05 23:32:37', '2023-10-05 23:32:37'),
-(8, 1, 4, '23', 'Cucumber', '[\"thumb-cucumber.png\",\"thumb-cucumber.png\",\"thumb-cucumber.png\",\"thumb-cucumber.png\",\"thumb-cucumber.png\"]', '1', 9000, 1, 20, NULL, 'Sandal Nữ', 'Local', 0, 0, '2023-10-06 02:16:49', '2023-10-06 02:16:49'),
-(9, 1, 6, '23', 'Herb', '[\"thumb-herb.jpg\",\"thumb-herb.jpg\",\"thumb-herb.jpg\",\"thumb-herb.jpg\",\"thumb-herb.jpg\"]', NULL, 52200, 0, NULL, NULL, 'MỚI 100% FULLBOX BẢO HÀNH 12 THÁNG lỗi 1 đổi 1', 'Local', 0, 0, '2023-10-06 02:20:44', '2023-10-06 02:20:44'),
-(10, 6, 3, '23', 'Honey', '[\"thumb-honey.jpg\",\"thumb-honey.jpg\",\"thumb-honey.jpg\",\"thumb-honey.jpg\",\"thumb-honey.jpg\"]', NULL, 54000, 0, NULL, NULL, 'FS LED Dây Cao Su Mặt Vuông Dành Cho Nam Và Nữ (Màu Sắc Tùy Chọn)', 'Local', 0, 0, '2023-10-06 02:24:34', '2023-10-06 02:24:34'),
-(11, 2, 3, '23', 'Junk', '[\"thumb-junk.jpg\",\"thumb-junk.jpg\",\"thumb-junk.jpg\",\"thumb-junk.jpg\",\"thumb-junk.jpg\"]', NULL, 9000, 0, NULL, NULL, 'ấm áp ban đêm thích hợp làm quà tặng sinh nhật', '4', 0, 0, '2023-10-06 02:32:55', '2023-10-06 02:42:40'),
-(12, 4, 4, '23', 'Milk', '[\"thumb-milk.png\",\"thumb-milk.png\",\"thumb-milk.png\",\"thumb-milk.png\",\"thumb-milk.png\"]', NULL, 67000, 1, 30, NULL, 'chất cotton khô 3158 in chữ AVENTEN phối bò phong cách Hàn Quốc CAMASTORE M928', '3', 0, 0, '2023-10-06 02:35:54', '2023-10-06 18:23:50'),
-(13, 3, 3, '23', 'Orange Juice', '[\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\"]', NULL, 3000, 1, NULL, '0', '100% detail', 'Local Brand', 0, 0, NULL, NULL),
-(14, 7, 3, '19', 'Raspberries', '[\"thumb-raspberries.png\",\"thumb-raspberries.png\",\"thumb-raspberries.png\",\"thumb-raspberries.png\",\"thumb-raspberries.png\"]', NULL, 3000, 1, 10, '0', '100% Natural', 'Local', 0, 0, NULL, NULL),
-(17, 1, 3, '19', 'Tomatoes', '[\"thumb-tomatoes.png\",\"thumb-tomatoes.png\",\"thumb-tomatoes.png\",\"thumb-tomatoes.png\",\"thumb-tomatoes.png\"]', NULL, 520, 1, NULL, '0', 'huy', 'Local', 0, 0, NULL, NULL),
-(18, 5, 3, '19', 'Tuna', '[\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\"]', NULL, 899, 0, 20, '0', '1436', 'test', 0, 0, NULL, NULL),
-(19, 3, 3, '19', 'Orange Juice', '[\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\"]', NULL, 520, 1, NULL, '0', 'h', 'test', 0, 0, NULL, NULL),
-(20, 5, 3, '19', 'Tuna', '[\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\"]', NULL, 899, 0, 20, '0', '1436', 'test', 0, 0, NULL, NULL);
+(2, 2, 5, '19', 'Love Corn Sea Salt', '[\"product-large-1.jpg\",\"product-large-2.jpg\",\"product-large-3.jpg\",\"product-large-4.jpg\",\"product-large-5.jpg\"]', '2', 4, 0, NULL, '0', 'Crunchy roasted corn kernels seasoned with natural sea salt.', 'Love Corn Snacks', 0, 1, '2023-03-07 18:17:29', '2023-03-07 18:17:43'),
+(4, 7, 1, '19', 'Organic Hass Avocados', '[\"thumb-avocado.png\",\"thumb-avocado.png\",\"thumb-avocado.png\",\"thumb-avocado.png\",\"thumb-avocado.png\"]', '1', 6, 1, 30, '0', 'Creamy organic Hass avocados harvested fresh from certified farms.', 'Organic Valley', 0, 1, '2023-03-07 18:55:35', '2023-10-04 12:45:36'),
+(5, 7, 5, '22', 'Fresh Cavendish Bananas', '[\"thumb-bananas.png\",\"thumb-bananas.png\",\"thumb-bananas.png\",\"thumb-bananas.png\",\"thumb-bananas.png\"]', '2', 3, 0, NULL, '1', 'Naturally ripened sweet Cavendish bananas packed with potassium.', 'Fresh Nature Farm', 0, 1, '2023-10-02 20:25:32', '2023-10-02 20:25:32'),
+(7, 6, 2, '23', 'Crunchy Butter Biscuits', '[\"thumb-biscuits.png\",\"thumb-biscuits.png\",\"thumb-biscuits.png\",\"thumb-biscuits.png\",\"thumb-biscuits.png\"]', '3', 6, 0, NULL, '1', 'Golden-baked crunchy butter biscuits crafted with real creamery butter.', 'Sunstar Bakery', 0, 1, '2023-10-05 23:32:37', '2023-10-05 23:32:37'),
+(8, 1, 1, '23', 'Organic Baby Cucumbers', '[\"thumb-cucumber.png\",\"thumb-cucumber.png\",\"thumb-cucumber.png\",\"thumb-cucumber.png\",\"thumb-cucumber.png\"]', '1', 3, 1, 20, NULL, 'Crisp and refreshing organic baby cucumbers grown without pesticides.', 'Organic Valley', 0, 1, '2023-10-06 02:16:49', '2023-10-06 02:16:49'),
+(9, 1, 5, '23', 'Fresh Rosemary & Herbs', '[\"thumb-herb.jpg\",\"thumb-herb.jpg\",\"thumb-herb.jpg\",\"thumb-herb.jpg\",\"thumb-herb.jpg\"]', NULL, 3, 0, NULL, NULL, 'Aromatic freshly cut rosemary and culinary herb bundles.', 'Fresh Nature Farm', 0, 1, '2023-10-06 02:20:44', '2023-10-06 02:20:44'),
+(10, 6, 3, '23', 'Pure Forest Wildflower Honey', '[\"thumb-honey.jpg\",\"thumb-honey.jpg\",\"thumb-honey.jpg\",\"thumb-honey.jpg\",\"thumb-honey.jpg\"]', NULL, 13, 0, NULL, NULL, 'Raw unfiltered wildflower honey with rich golden amber sweetness.', 'Amber Jar Co.', 0, 1, '2023-10-06 02:24:34', '2023-10-06 02:24:34'),
+(11, 2, 2, '23', 'Crispy Sea Salt Potato Chips', '[\"thumb-junk.jpg\",\"thumb-junk.jpg\",\"thumb-junk.jpg\",\"thumb-junk.jpg\",\"thumb-junk.jpg\"]', NULL, 4, 0, NULL, NULL, 'Kettle-cooked thin potato chips lightly dusted with pink sea salt.', 'Sunstar Snacks', 0, 1, '2023-10-06 02:32:55', '2023-10-06 02:42:40'),
+(12, 4, 1, '23', '100% Organic Whole Milk', '[\"thumb-milk.png\",\"thumb-milk.png\",\"thumb-milk.png\",\"thumb-milk.png\",\"thumb-milk.png\"]', NULL, 5, 1, 30, NULL, 'Pasture-raised 100% organic pasteurized whole milk rich in calcium.', 'Organic Valley Dairy', 0, 1, '2023-10-06 02:35:54', '2023-10-06 18:23:50'),
+(13, 3, 2, '23', 'Sunstar 100% Fresh Orange Juice', '[\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\"]', NULL, 6, 1, NULL, '0', '100% cold-pressed fresh orange juice with no added sugar.', 'Sunstar Beverages', 0, 1, NULL, NULL),
+(14, 7, 5, '19', 'Fresh Organic Raspberries', '[\"thumb-raspberries.png\",\"thumb-raspberries.png\",\"thumb-raspberries.png\",\"thumb-raspberries.png\",\"thumb-raspberries.png\"]', NULL, 8, 1, 10, '0', '100% natural sweet-tart organic raspberries hand-picked daily.', 'Fresh Nature Farm', 0, 1, NULL, NULL),
+(17, 1, 5, '19', 'Organic Vine Tomatoes', '[\"thumb-tomatoes.png\",\"thumb-tomatoes.png\",\"thumb-tomatoes.png\",\"thumb-tomatoes.png\",\"thumb-tomatoes.png\"]', NULL, 5, 1, NULL, '0', 'Juicy vine-ripened organic red tomatoes rich in vitamin C.', 'Fresh Nature Farm', 0, 1, NULL, NULL),
+(18, 5, 6, '19', 'Wild Tuna in Olive Oil', '[\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\"]', NULL, 9, 0, 20, '0', 'Wild-caught ocean tuna packed in extra virgin olive oil.', 'Pure Harvest Meats', 0, 1, NULL, NULL),
+(19, 3, 2, '19', 'Sunstar Fresh Melon Juice', '[\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\",\"thumb-orange-juice.png\"]', NULL, 7, 1, NULL, '0', 'Refreshing sweet cantaloupe melon and tropical fruit blend.', 'Sunstar Beverages', 0, 1, NULL, NULL),
+(20, 5, 6, '19', 'Premium White Tuna Fillets', '[\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\",\"thumb-tuna.jpg\"]', NULL, 10, 0, 20, '0', 'Solid white albacore tuna fillets prepared to culinary standards.', 'Pure Harvest Meats', 0, 1, NULL, NULL);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `products_api`
+-- Table structure for table `products_api`
 --
 
 CREATE TABLE `products_api` (
@@ -516,7 +518,7 @@ CREATE TABLE `products_api` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `rate`
+-- Table structure for table `rate`
 --
 
 CREATE TABLE `rate` (
@@ -529,7 +531,7 @@ CREATE TABLE `rate` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `rate`
+-- Dumping data for table `rate`
 --
 
 INSERT INTO `rate` (`id`, `user_id`, `blog_id`, `rate`, `created_at`, `updated_at`) VALUES
@@ -542,7 +544,7 @@ INSERT INTO `rate` (`id`, `user_id`, `blog_id`, `rate`, `created_at`, `updated_a
 -- --------------------------------------------------------
 
 --
--- Structure de la table `rate_product`
+-- Table structure for table `rate_product`
 --
 
 CREATE TABLE `rate_product` (
@@ -557,7 +559,7 @@ CREATE TABLE `rate_product` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `review_product`
+-- Table structure for table `review_product`
 --
 
 CREATE TABLE `review_product` (
@@ -575,7 +577,7 @@ CREATE TABLE `review_product` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `testapi`
+-- Table structure for table `testapi`
 --
 
 CREATE TABLE `testapi` (
@@ -591,7 +593,7 @@ CREATE TABLE `testapi` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `users`
+-- Table structure for table `users`
 --
 
 CREATE TABLE `users` (
@@ -611,142 +613,139 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `users`
+-- Dumping data for table `users`
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `phone`, `address`, `country`, `avatar`, `remember_token`, `level`, `created_at`, `updated_at`) VALUES
-(19, 'Huy Trần', 'tn2222@gmail.com', NULL, '452002', '0918207976', 'Đà Nẵng', 'Việt Nam', 'reviewer-1.jpg', NULL, 2, '2023-09-30 02:07:41', '2023-10-06 18:23:18'),
-(23, 'Trần Ngọc Huy', 'tnh4522@gmail.com', NULL, '452002', '0777408164', 'Danang', 'Vietnam', 'reviewer-1.jpg', NULL, 0, '2023-10-02 21:06:52', '2023-10-03 11:10:24'),
-(31, 'Trần Ngọc Huy ', 'tnh2045@gmail.com', NULL, '452002', '0777408164', 'Hòa Sơn, Hòa Vang, Đà Nẵng', 'Việt Nam', 'avatar.jpg', NULL, 1, '2023-10-06 20:10:08', '2023-10-09 22:12:10'),
-(41, 'Huy Trần', 'tnh2057@gmail.com', NULL, '452002', '0777408164', 'Danang', 'Vietnam', 'reviewer-3.jpg', NULL, 1, '2023-10-31 05:05:43', '2023-10-31 05:05:44'),
-(43, 'Trần Ngọc Huy ', 'tnh4545@gmail.com', NULL, '452002', '0918207976', 'Hoa Son, Hoa Vang, Da Nang', NULL, 'reviewer-2.jpg', NULL, 0, NULL, NULL),
-(44, 'Tran Ngoc Huy', 'huy.tran@gmail.com', NULL, 'Ngochuy4522', '0777408164', 'Da Nang', NULL, 'reviewer-1.jpg', NULL, 0, NULL, NULL);
+(19, 'Green Valley Organic Farm', 'seller@foodmart.com', NULL, 'seller', '+1 (503) 555-0192', '456 Orchard Lane, Portland, OR', 'United States', 'reviewer-2.jpg', NULL, 2, '2023-09-30 02:07:41', '2023-10-06 18:23:18'),
+(23, 'Emily Carter', 'user@foodmart.com', NULL, 'user', '+1 (206) 555-0164', '789 Oak Avenue, Seattle, WA', 'United States', 'reviewer-3.jpg', NULL, 0, '2023-10-02 21:06:52', '2023-10-03 11:10:24'),
+(31, 'FoodMart Admin', 'admin@foodmart.com', NULL, 'admin', '+1 (415) 555-0148', '123 Market Street, San Francisco, CA', 'United States', 'reviewer-1.jpg', NULL, 1, '2023-10-06 20:10:08', '2023-10-09 22:12:10');
 
 --
--- Index pour les tables déchargées
+-- Indexes for dumped tables
 --
 
 --
--- Index pour la table `blog`
+-- Indexes for table `blog`
 --
 ALTER TABLE `blog`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `blogs`
+-- Indexes for table `blogs`
 --
 ALTER TABLE `blogs`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `brand`
+-- Indexes for table `brand`
 --
 ALTER TABLE `brand`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `category`
+-- Indexes for table `category`
 --
 ALTER TABLE `category`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `comment`
+-- Indexes for table `comment`
 --
 ALTER TABLE `comment`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `contact`
+-- Indexes for table `contact`
 --
 ALTER TABLE `contact`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `country`
+-- Indexes for table `country`
 --
 ALTER TABLE `country`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `migrations`
+-- Indexes for table `migrations`
 --
 ALTER TABLE `migrations`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `oauth_access_tokens`
+-- Indexes for table `oauth_access_tokens`
 --
 ALTER TABLE `oauth_access_tokens`
   ADD PRIMARY KEY (`id`),
   ADD KEY `oauth_access_tokens_user_id_index` (`user_id`);
 
 --
--- Index pour la table `oauth_auth_codes`
+-- Indexes for table `oauth_auth_codes`
 --
 ALTER TABLE `oauth_auth_codes`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `oauth_clients`
+-- Indexes for table `oauth_clients`
 --
 ALTER TABLE `oauth_clients`
   ADD PRIMARY KEY (`id`),
   ADD KEY `oauth_clients_user_id_index` (`user_id`);
 
 --
--- Index pour la table `oauth_personal_access_clients`
+-- Indexes for table `oauth_personal_access_clients`
 --
 ALTER TABLE `oauth_personal_access_clients`
   ADD PRIMARY KEY (`id`),
   ADD KEY `oauth_personal_access_clients_client_id_index` (`client_id`);
 
 --
--- Index pour la table `oauth_refresh_tokens`
+-- Indexes for table `oauth_refresh_tokens`
 --
 ALTER TABLE `oauth_refresh_tokens`
   ADD PRIMARY KEY (`id`),
   ADD KEY `oauth_refresh_tokens_access_token_id_index` (`access_token_id`);
 
 --
--- Index pour la table `one_page`
+-- Indexes for table `one_page`
 --
 ALTER TABLE `one_page`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `orders`
+-- Indexes for table `orders`
 --
 ALTER TABLE `orders`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `order_detail`
+-- Indexes for table `order_detail`
 --
 ALTER TABLE `order_detail`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `order_detail_products`
+-- Indexes for table `order_detail_products`
 --
 ALTER TABLE `order_detail_products`
   ADD UNIQUE KEY `UK_a2d2f248frxrjxi17r1st002m` (`products_id`),
   ADD KEY `FKjhj4oe0ymt69d4wk7s1k5gout` (`order_detail_entity_id`);
 
 --
--- Index pour la table `password_resets`
+-- Indexes for table `password_resets`
 --
 ALTER TABLE `password_resets`
   ADD KEY `password_resets_email_index` (`email`);
 
 --
--- Index pour la table `personal_access_token`
+-- Indexes for table `personal_access_token`
 --
 ALTER TABLE `personal_access_token`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `personal_access_tokens`
+-- Indexes for table `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
   ADD PRIMARY KEY (`id`),
@@ -754,190 +753,190 @@ ALTER TABLE `personal_access_tokens`
   ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`);
 
 --
--- Index pour la table `product`
+-- Indexes for table `product`
 --
 ALTER TABLE `product`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `products_api`
+-- Indexes for table `products_api`
 --
 ALTER TABLE `products_api`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `rate`
+-- Indexes for table `rate`
 --
 ALTER TABLE `rate`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `rate_product`
+-- Indexes for table `rate_product`
 --
 ALTER TABLE `rate_product`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `review_product`
+-- Indexes for table `review_product`
 --
 ALTER TABLE `review_product`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `testapi`
+-- Indexes for table `testapi`
 --
 ALTER TABLE `testapi`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `users`
+-- Indexes for table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `users_email_unique` (`email`);
 
 --
--- AUTO_INCREMENT pour les tables déchargées
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT pour la table `blog`
+-- AUTO_INCREMENT for table `blog`
 --
 ALTER TABLE `blog`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT pour la table `blogs`
+-- AUTO_INCREMENT for table `blogs`
 --
 ALTER TABLE `blogs`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `brand`
+-- AUTO_INCREMENT for table `brand`
 --
 ALTER TABLE `brand`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT pour la table `category`
+-- AUTO_INCREMENT for table `category`
 --
 ALTER TABLE `category`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
--- AUTO_INCREMENT pour la table `comment`
+-- AUTO_INCREMENT for table `comment`
 --
 ALTER TABLE `comment`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT pour la table `contact`
+-- AUTO_INCREMENT for table `contact`
 --
 ALTER TABLE `contact`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `country`
+-- AUTO_INCREMENT for table `country`
 --
 ALTER TABLE `country`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT pour la table `migrations`
+-- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
 
 --
--- AUTO_INCREMENT pour la table `oauth_clients`
+-- AUTO_INCREMENT for table `oauth_clients`
 --
 ALTER TABLE `oauth_clients`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `oauth_personal_access_clients`
+-- AUTO_INCREMENT for table `oauth_personal_access_clients`
 --
 ALTER TABLE `oauth_personal_access_clients`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `one_page`
+-- AUTO_INCREMENT for table `one_page`
 --
 ALTER TABLE `one_page`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `orders`
+-- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
   MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT pour la table `order_detail`
+-- AUTO_INCREMENT for table `order_detail`
 --
 ALTER TABLE `order_detail`
   MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT pour la table `personal_access_token`
+-- AUTO_INCREMENT for table `personal_access_token`
 --
 ALTER TABLE `personal_access_token`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `personal_access_tokens`
+-- AUTO_INCREMENT for table `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `product`
+-- AUTO_INCREMENT for table `product`
 --
 ALTER TABLE `product`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
--- AUTO_INCREMENT pour la table `products_api`
+-- AUTO_INCREMENT for table `products_api`
 --
 ALTER TABLE `products_api`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `rate`
+-- AUTO_INCREMENT for table `rate`
 --
 ALTER TABLE `rate`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT pour la table `rate_product`
+-- AUTO_INCREMENT for table `rate_product`
 --
 ALTER TABLE `rate_product`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `review_product`
+-- AUTO_INCREMENT for table `review_product`
 --
 ALTER TABLE `review_product`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `testapi`
+-- AUTO_INCREMENT for table `testapi`
 --
 ALTER TABLE `testapi`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT pour la table `users`
+-- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
 
 --
--- Contraintes pour les tables déchargées
+-- Constraints for dumped tables
 --
 
 --
--- Contraintes pour la table `order_detail_products`
+-- Constraints for table `order_detail_products`
 --
 ALTER TABLE `order_detail_products`
   ADD CONSTRAINT `FKjhj4oe0ymt69d4wk7s1k5gout` FOREIGN KEY (`order_detail_entity_id`) REFERENCES `order_detail` (`id`);

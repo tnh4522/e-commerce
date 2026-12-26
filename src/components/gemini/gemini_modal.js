@@ -8,7 +8,7 @@ function GeminiModal() {
     const [selectedFile, setSelectedFile] = useState(null);
     const [imagePreview, setImagePreview] = useState(null);
 
-    const MODEL_NAME = "gemini-1.5-flash"; // modern resilient model or gemini-1.0-pro-vision-latest fallback
+    const MODEL_NAME = "gemini-1.5-flash";
     const API_KEY = "AIzaSyCkX45Er7h7LQQb3MoGMP1np0TNo9we7oU";
 
     const runGenerativeAI = async (imageData) => {
@@ -32,11 +32,11 @@ function GeminiModal() {
 
             const parts = [
                 {
-                    text: "Nhận diện chính xác món ăn hoặc nguyên liệu thực phẩm trong ảnh và gợi ý công thức chế biến chi tiết bằng tiếng Việt.\n" +
-                        "Định dạng phản hồi chuẩn như sau:\n" +
-                        "Tên món ăn\n" +
-                        "**Nguyên liệu:** * 500g nguyên liệu chính * 2 thìa dầu ăn * Gia vị thông dụng ...\n" +
-                        "**Hướng dẫn:** 1. Sơ chế sạch nguyên liệu. 2. Tiến hành chế biến theo nhiệt độ vừa phải. 3. Trình bày ra đĩa và thưởng thức khi còn nóng."
+                    text: "Identify the dish or food ingredients in this image and provide a clear, detailed recipe in English.\n" +
+                        "Follow this exact response format:\n" +
+                        "Dish Name\n" +
+                        "**Ingredients:** * 500g main ingredient * 2 tbsp olive oil * Common seasonings ...\n" +
+                        "**Instructions:** 1. Rinse and prepare all ingredients. 2. Cook over medium heat until tender and aromatic. 3. Plate and serve warm."
                 },
                 { inlineData: { mimeType: "image/jpeg", data: imageData } },
             ];
@@ -55,9 +55,9 @@ function GeminiModal() {
             setLoading(false);
             // Friendly fallback recipe when AI quota or network fails
             setContent(
-                "Salad Rau Củ Trái Cây Tươi Sốt Dầu Giấm Hữu Cơ FoodMart\n" +
-                "**Nguyên liệu:** * 200g Xà lách xoăn tươi hữu cơ * 100g Cà chua bi Cherry Đà Lạt * 1 quả Dưa leo baby giòn ngọt * 1/2 củ Hành tây tím thái mỏng * 2 thìa canh Dầu ô liu Extra Virgin * 1 thìa canh Giấm táo hữu cơ * 1 thìa cà phê Mật ong hoa rừng * Muối và tiêu đen xay nhuyễn\n" +
-                "**Hướng dẫn:**\n1. Rửa sạch các loại rau củ với nước muối loãng, để ráo nước hoàn toàn.\n2. Cắt cà chua bi làm đôi, dưa leo thái lát vừa ăn, xà lách xé miếng vừa miệng.\n3. Pha nước sốt: Khuấy đều dầu ô liu, giấm táo, mật ong, một chút muối và tiêu đen cho đến khi hòa quyện.\n4. Cho tất cả rau củ vào tô lớn, rưới đều hỗn hợp nước sốt và trộn nhẹ tay.\n5. Bày ra đĩa, có thể thêm một chút mè rang hoặc hạnh nhân lát để tăng hương vị giòn bùi."
+                "FoodMart Fresh Organic Garden Salad with Honey Vinaigrette\n" +
+                "**Ingredients:** * 200g Fresh organic mixed greens * 100g Organic cherry tomatoes * 1 Organic baby cucumber, sliced * 1/2 Red onion, thinly sliced * 2 tbsp Extra virgin olive oil * 1 tbsp Organic apple cider vinegar * 1 tsp Raw wildflower honey * Sea salt and freshly cracked black pepper\n" +
+                "**Instructions:**\n1. Rinse all fresh vegetables thoroughly under cool water and pat dry.\n2. Halve the cherry tomatoes, slice the baby cucumber into crisp rounds, and tear the greens into bite-sized pieces.\n3. Whisk the olive oil, apple cider vinegar, wildflower honey, salt, and black pepper in a small bowl until emulsified.\n4. Toss the vegetables in a large serving bowl and drizzle evenly with the vinaigrette.\n5. Top with toasted sesame seeds or sliced almonds for extra crunch and serve immediately."
             );
         }
     };
@@ -97,7 +97,7 @@ function GeminiModal() {
             return (
                 <div className="text-center py-4">
                     <div className="spinner-border text-warning mb-2" style={{ width: '3rem', height: '3rem' }} role="status"></div>
-                    <p className="text-muted fw-medium">Trí tuệ nhân tạo đang phân tích hình ảnh và tạo công thức món ăn...</p>
+                    <p className="text-muted fw-medium">AI is analyzing your image and crafting a fresh recipe...</p>
                 </div>
             );
         }
@@ -111,14 +111,14 @@ function GeminiModal() {
             instructions: []
         };
 
-        const parts = text.split('**Hướng dẫn:**');
+        const parts = text.split('**Instructions:**');
         let ingredientsPart = parts[0] || '';
         const instructionsPart = parts[1] || '';
 
-        const foodNameEndIndex = ingredientsPart.indexOf('**Nguyên liệu:');
+        const foodNameEndIndex = ingredientsPart.indexOf('**Ingredients:');
         if (foodNameEndIndex !== -1) {
             recipe.food = ingredientsPart.substring(0, foodNameEndIndex).trim();
-            ingredientsPart = ingredientsPart.substring(foodNameEndIndex + '**Nguyên liệu:'.length).trim();
+            ingredientsPart = ingredientsPart.substring(foodNameEndIndex + '**Ingredients:'.length).replace(/^\*\*/, '').trim();
         } else {
             recipe.food = ingredientsPart.split('\n')[0].trim();
         }
@@ -148,9 +148,9 @@ function GeminiModal() {
                 <div className="p-3">
                     <div className="text-center mb-4 border-bottom pb-3">
                         <span className="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 mb-2">
-                            Gợi Ý Món Ngon Cho Bạn
+                            Recipe Recommendation
                         </span>
-                        <h3 className="fw-bold text-dark">{recipe.food || 'Công Thức Món Ăn'}</h3>
+                        <h3 className="fw-bold text-dark">{recipe.food || 'Chef Recipe'}</h3>
                     </div>
 
                     <div className="row g-4">
@@ -158,7 +158,7 @@ function GeminiModal() {
                             <div className="bg-light p-3 rounded-3 h-100 border">
                                 <h5 className="fw-bold text-primary mb-3">
                                     <i className="fa-solid fa-basket-shopping me-2"></i>
-                                    Nguyên Liệu Chuẩn Bị
+                                    Ingredients
                                 </h5>
                                 <ul className="list-unstyled mb-0">
                                     {recipe.ingredient.map((ingredient, index) => (
@@ -175,7 +175,7 @@ function GeminiModal() {
                             <div className="p-3 rounded-3 h-100 border bg-white shadow-sm">
                                 <h5 className="fw-bold text-success mb-3">
                                     <i className="fa-solid fa-kitchen-set me-2"></i>
-                                    Các Bước Chế Biến
+                                    Preparation Steps
                                 </h5>
                                 <div className="instructions-list">
                                     {recipe.instructions.map((instruction, index) => (
@@ -200,9 +200,9 @@ function GeminiModal() {
                     <div>
                         <h4 className="fw-bold text-dark mb-0">
                             <i className="fa-solid fa-wand-magic-sparkles text-warning me-2"></i>
-                            Gợi Ý Món Ăn - Trợ Lý AI FoodMart
+                            AI Recipe Finder - FoodMart Assistant
                         </h4>
-                        <small className="text-muted">Tải ảnh nguyên liệu hoặc món ăn để nhận công thức chế biến tươi ngon tức thì</small>
+                        <small className="text-muted">Upload a photo of ingredients or a dish to get an instant recipe guide</small>
                     </div>
                     <span className="badge bg-dark text-white px-3 py-2 rounded-pill">Gemini AI</span>
                 </div>
@@ -222,24 +222,24 @@ function GeminiModal() {
                                 <div className="mb-3 text-warning">
                                     <i className="fa-regular fa-image fa-3x"></i>
                                 </div>
-                                <h6 className="fw-bold text-dark mb-1">Tải lên hình ảnh món ăn hoặc nông sản</h6>
-                                <p className="text-muted small mb-3">Hỗ trợ các định dạng ảnh thông dụng (JPG, PNG, WEBP)</p>
+                                <h6 className="fw-bold text-dark mb-1">Upload a photo of your dish or fresh produce</h6>
+                                <p className="text-muted small mb-3">Supported formats: JPG, PNG, WEBP</p>
                                 <button className="btn btn-warning px-4 py-2 fw-semibold shadow-sm" onClick={onChooseFile}>
                                     <i className="fa-solid fa-arrow-up-from-bracket me-2"></i>
-                                    Chọn ảnh từ thiết bị
+                                    Choose Image from Device
                                 </button>
                             </div>
                         ) : (
                             <div className="position-relative d-inline-block border rounded-3 p-2 bg-light shadow-sm">
                                 <img
                                     src={imagePreview}
-                                    alt="Món ăn đã chọn"
+                                    alt="Selected dish"
                                     style={{ maxHeight: '250px', maxWidth: '100%', objectFit: 'contain', borderRadius: '8px' }}
                                 />
                                 <button
                                     onClick={removeFile}
                                     className="btn btn-danger btn-sm position-absolute top-0 end-0 m-2 rounded-circle"
-                                    title="Xóa ảnh và chọn lại"
+                                    title="Remove image and choose another"
                                     style={{ width: '32px', height: '32px', padding: 0 }}
                                 >
                                     <i className="fa-solid fa-xmark"></i>

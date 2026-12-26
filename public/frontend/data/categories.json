@@ -1,9 +1,9 @@
 [
-  { "id": 1, "category": "Rau củ hữu cơ" },
-  { "id": 2, "category": "Bánh mì tươi" },
-  { "id": 3, "category": "Nước ép trái cây" },
-  { "id": 4, "category": "Đồ uống & Sữa" },
-  { "id": 5, "category": "Thịt & Hải sản" },
-  { "id": 6, "category": "Đồ ngọt & Mật ong" },
-  { "id": 7, "category": "Trái cây tươi" }
+  { "id": 1, "category": "Organic Vegetables" },
+  { "id": 2, "category": "Fresh Bakery" },
+  { "id": 3, "category": "Fruit Juices" },
+  { "id": 4, "category": "Beverages & Dairy" },
+  { "id": 5, "category": "Meat & Seafood" },
+  { "id": 6, "category": "Sweets & Honey" },
+  { "id": 7, "category": "Fresh Fruits" }
 ]
